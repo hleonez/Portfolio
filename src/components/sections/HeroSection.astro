@@ -1,0 +1,29 @@
+---
+import type { HeroContent } from '../../data/portfolio';
+
+interface Props {
+  content: HeroContent;
+}
+
+const { content } = Astro.props;
+---
+
+<section id="inicio" aria-labelledby="inicio-titulo" class="grid items-center gap-14 py-16 lg:min-h-[calc(100svh-6rem)] lg:grid-cols-2 lg:gap-16 lg:py-20">
+  <div>
+    <p class="mb-3 font-mono text-sm text-accent">{content.eyebrow}</p>
+    <p class="mb-7 text-lg">{content.name}</p>
+    <h1 id="inicio-titulo" class="max-w-2xl text-hero font-medium">
+      {content.title}<br />
+      <span class="text-muted">{content.subtitle}</span>
+    </h1>
+    <p class="mt-7 max-w-md text-lg leading-relaxed text-muted">{content.description}</p>
+    <div class="mt-9 flex flex-wrap gap-6">
+      {content.links.map((link) => (
+        <a href={link.href} class="inline-flex min-h-11 items-center border-b border-accent font-mono text-sm text-ink hover:text-accent">
+          {link.label}
+        </a>
+      ))}
+    </div>
+  </div>
+  <slot />
+</section>

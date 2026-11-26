@@ -1,0 +1,35 @@
+---
+import type { ApproachContent } from '../../data/portfolio';
+import ContentSection from './ContentSection.astro';
+
+interface Props {
+  content: ApproachContent;
+}
+
+const { content } = Astro.props;
+---
+
+<ContentSection id="enfoque" title="Cómo diseño sistemas">
+  <p class="mb-6">{content.introduction}</p>
+  <dl class="space-y-4">
+    {content.principles.map((principle) => (
+      <div>
+        <dt class="font-medium">{principle.title}</dt>
+        <dd>{principle.description}</dd>
+      </div>
+    ))}
+  </dl>
+  {content.technologies.length > 0 && (
+    <div class="mt-6">
+      <h3 class="mb-3 text-xl font-medium">Tecnologías y herramientas</h3>
+      <dl class="space-y-3">
+        {content.technologies.map((group) => (
+          <div>
+            <dt class="font-medium">{group.category}</dt>
+            <dd>{group.items.join(', ')}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  )}
+</ContentSection>

@@ -1,0 +1,18 @@
+---
+import type { ContactContent } from '../../data/portfolio';
+import ContentSection from './ContentSection.astro';
+
+interface Props {
+  content: ContactContent;
+}
+
+const { content } = Astro.props;
+---
+
+<ContentSection id="contacto" title="Contacto">
+  <p class="mb-4">{content.introduction}</p>
+  <ul class="space-y-3">
+    {content.email && <li><a class="break-words underline" href={`mailto:${content.email}`}>{content.email}</a></li>}
+    {content.links.map((link) => <li><a class="underline" href={link.href}>{link.label}</a></li>)}
+  </ul>
+</ContentSection>

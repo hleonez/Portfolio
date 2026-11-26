@@ -1,0 +1,61 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-paper: #111315;
+  --color-panel: #181b1e;
+  --color-ink: #f2f0e9;
+  --color-muted: #afb2b4;
+  --color-line: #383d41;
+  --color-accent: #e5b56a;
+  --font-sans: 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace;
+  --spacing-page: clamp(1.25rem, 5vw, 5rem);
+  --text-hero: clamp(2.75rem, 6vw, 5.5rem);
+  --text-hero--line-height: 1.05;
+  --text-hero--letter-spacing: -0.055em;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 5px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+@utility notebook-grid {
+  background-image:
+    linear-gradient(to right, rgb(242 240 233 / 3%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(242 240 233 / 3%) 1px, transparent 1px);
+  background-size: 2rem 2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,45 @@
+---
+import type { Project } from '../../data/portfolio';
+import ContentSection from './ContentSection.astro';
+
+interface Props {
+  projects: Project[];
+}
+
+const { projects } = Astro.props;
+---
+
+<ContentSection id="proyectos" title="Proyectos destacados">
+  <div class="space-y-10">
+    {projects.map((project) => (
+      <article id={`proyecto-${project.id}`} aria-labelledby={`proyecto-${project.id}-titulo`} class="space-y-3">
+        <h3 id={`proyecto-${project.id}-titulo`} class="text-xl font-medium">{project.name}</h3>
+        <p>{project.role} · {project.period}</p>
+        <p>{project.context}</p>
+        <p>{project.summary}</p>
+        {project.technologies.length > 0 && <p><strong>Tecnologías y servicios:</strong> {project.technologies.join(', ')}</p>}
+        {project.contributions.length > 0 && (
+          <div>
+            <h4 class="font-medium">Mi contribución</h4>
+            <ul class="list-disc space-y-1 pl-6">
+              {project.contributions.map((contribution) => <li>{contribution}</li>)}
+            </ul>
+          </div>
+        )}
+        {project.results.length > 0 && (
+          <div>
+            <h4 class="font-medium">Resultados</h4>
+            <ul class="list-disc space-y-1 pl-6">
+              {project.results.map((result) => <li>{result}</li>)}
+            </ul>
+          </div>
+        )}
+        {project.links && project.links.length > 0 && (
+          <ul class="flex flex-wrap gap-5">
+            {project.links.map((link) => <li><a class="underline" href={link.href}>{link.label}</a></li>)}
+          </ul>
+        )}
+      </article>
+    ))}
+  </div>
+</ContentSection>

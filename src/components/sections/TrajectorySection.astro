@@ -1,0 +1,19 @@
+---
+import type { TrajectoryContent } from '../../data/portfolio';
+import TimelineList from '../TimelineList.astro';
+import ContentSection from './ContentSection.astro';
+
+interface Props {
+  content: TrajectoryContent;
+}
+
+const { content } = Astro.props;
+---
+
+<ContentSection id="trayectoria" title="Trayectoria y reconocimientos">
+  <div class="space-y-8">
+    <TimelineList title="Experiencia y liderazgo" entries={content.experience} />
+    <TimelineList title="Reconocimientos y ponencias" entries={content.recognition} />
+    <TimelineList title="Formación" entries={content.education} />
+  </div>
+</ContentSection>
