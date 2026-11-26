@@ -5,7 +5,7 @@ Base de un portafolio personal sobre backend, arquitectura de software y AWS. El
 ## Stack
 
 - **Astro** con salida estática para páginas y layouts.
-- **React** mediante `@astrojs/react` para componentes interactivos. La página de inicio incluye un diagrama seleccionable como primera isla, hidratada con `client:load`.
+- **React** mediante `@astrojs/react` para componentes interactivos. La sección Cómo diseño sistemas incluye un diagrama seleccionable, hidratado con `client:visible` cuando se acerca al área visible.
 - **TypeScript** en modo estricto.
 - **Tailwind CSS 4** mediante `@tailwindcss/vite`. Los tokens de color, espaciado y tipografía se definen en `src/styles/global.css`.
 - **npm** con `package-lock.json` para instalaciones reproducibles.
@@ -65,13 +65,42 @@ El contenido está en **`src/data/portfolio.ts`**. Los componentes reciben esos 
 | Información | Variable que debes editar |
 | --- | --- |
 | Título y descripción para buscadores | `site` |
-| Nombre, presentación y enlaces del inicio | `hero` |
+| Nombre, titular y enlaces del inicio | `hero` |
 | Proyectos y sus contribuciones/resultados | `projects` |
 | Enfoque técnico y tecnologías | `approach` |
 | Experiencia, reconocimientos y formación | `trajectory` |
-| Biografía e idiomas | `about` |
+| Foto, biografía, motivaciones, áreas de enfoque e idiomas | `about` |
 | Correo, redes y CV público | `contact` |
-| Textos de los tres nodos del diagrama inicial | `focusAreas` |
+| Textos de los tres nodos del diagrama técnico | `focusAreas` |
+
+### Actualizar la portada y Sobre mí
+
+La portada integra la presentación personal: nombre, titular, foto, biografía breve, motivaciones, áreas de enfoque e idiomas. Después vienen directamente los proyectos. `HeroSection.astro` organiza el bloque inicial y la foto; `AboutContent.astro` presenta los datos personales dentro de ese mismo bloque. El ancla `#sobre-mi` sigue disponible para enlazar la biografía.
+
+Edita `hero` para el nombre, el titular y los enlaces a proyectos y contacto. La introducción se mantiene en `about.paragraphs`, evitando una segunda descripción repetida en `hero`. Para mantener una lectura rápida, utiliza un párrafo breve y frases cortas en las listas.
+
+Edita `about` en `src/data/portfolio.ts`:
+
+- `paragraphs`: párrafos de presentación personal.
+- `motivations`: lista de cosas que te motivan.
+- `focusAreas`: lista de objetos con `title` y `description` para tus áreas de enfoque.
+- `languages`: idiomas y formación relacionada.
+- `photo`: foto de perfil; mientras sea `null`, se muestra un espacio reservado sin pedir una imagen inexistente.
+
+Para añadir tu foto, coloca el archivo en `public/images/perfil.jpg` (crea la carpeta `images` si hace falta) y sustituye `photo: null` por:
+
+```ts
+photo: {
+  src: '/images/perfil.jpg',
+  alt: 'Retrato de Héctor Andrés León Pérez',
+},
+```
+
+El espacio usa proporción vertical 4:5. La foto se recorta para cubrirlo, así que utiliza una imagen con espacio alrededor del rostro. Ajusta `alt` para describir la foto que elijas. Para retirarla, vuelve a `photo: null`.
+
+En computador, la portada distribuye el titular, la foto y las acciones en una columna, y la presentación, las motivaciones, las áreas e idiomas en otra. La foto va debajo del titular. Su altura mínima ocupa la ventana descontando la cabecera; el tamaño del titular, de la foto y los espacios se adapta también a la altura disponible. En móvil el contenido se apila y se recorre con scroll. Si añades mucho más texto o aumentas el zoom, el bloque crece para mantener el contenido accesible, sin recortarlo ni crear un scroll interior.
+
+Las listas vacías de motivaciones, áreas de enfoque e idiomas ocultan sus respectivos bloques. `approach` conserva el detalle técnico y las herramientas de Cómo diseño sistemas, donde ahora se muestra el diagrama interactivo.
 
 ### Añadir un proyecto
 
@@ -129,7 +158,7 @@ No se ha copiado el CV adjunto al sitio. GitHub y LinkedIn no se muestran hasta 
 
 ### Rehacer, reordenar o añadir una sección
 
-Cada sección tiene un componente en `src/components/sections/`: `HeroSection`, `ProjectsSection`, `ApproachSection`, `TrajectorySection`, `AboutSection` y `ContactSection`.
+Cada sección tiene un componente en `src/components/sections/`: `HeroSection`, `ProjectsSection`, `ApproachSection`, `TrajectorySection` y `ContactSection`. `AboutContent` es un componente interno de la portada, por lo que no debe añadirse otra vez a `index.astro`.
 
 `src/pages/index.astro` solamente los importa y los coloca en orden. Para reordenar una sección, mueve su etiqueta dentro de `<main>`. Para ocultarla, retira su etiqueta; sus datos pueden quedarse guardados.
 
@@ -170,7 +199,7 @@ TypeScript avisa si falta un campo requerido o tiene un tipo incorrecto. Revisa 
 
 ## Alcance actual
 
-La página tiene las seis secciones con contenido inicial basado en la hoja de vida facilitada. Se mantienen el tema y la portada existentes; las secciones nuevas solo tienen estructura semántica y espaciado básico, sin un diseño visual nuevo. Los proyectos se muestran dentro de la página; sus casos de estudio con rutas propias se podrán incorporar más adelante.
+La página tiene cinco secciones: portada con Sobre mí integrado, proyectos, enfoque técnico, trayectoria y contacto. El contenido inicial está basado en la hoja de vida facilitada. Se mantiene el tema existente, con estructura y espaciado básicos. Los proyectos se muestran dentro de la página; sus casos de estudio con rutas propias se podrán incorporar más adelante.
 
 El diagrama representa áreas de interés, no una arquitectura desplegada ni certificaciones. Antes de publicar, revisa los textos, los periodos y los datos de contacto que quieras hacer públicos.
 

@@ -11,7 +11,6 @@ export interface HeroContent {
   eyebrow: string;
   title: string;
   subtitle: string;
-  description: string;
   links: ContentLink[];
 }
 
@@ -48,7 +47,10 @@ export interface TrajectoryContent {
 }
 
 export interface AboutContent {
+  photo: { src: string; alt: string } | null;
   paragraphs: string[];
+  motivations: string[];
+  focusAreas: { title: string; description: string }[];
   languages: string[];
 }
 
@@ -76,9 +78,10 @@ export const hero: HeroContent = {
   eyebrow: 'Estudiante de Ingeniería de Sistemas',
   title: 'Pienso en sistemas.',
   subtitle: 'Construyo backend.',
-  description:
-    'Me enfoco en desarrollo backend, APIs REST e integración de servicios. Me interesan la arquitectura de software y AWS.',
-  links: [{ label: 'Ver proyectos', href: '#proyectos' }],
+  links: [
+    { label: 'Ver proyectos', href: '#proyectos' },
+    { label: 'Contactar', href: '#contacto' },
+  ],
 };
 
 export const projects: Project[] = [
@@ -214,12 +217,31 @@ export const trajectory: TrajectoryContent = {
 };
 
 export const about: AboutContent = {
+  photo: null, // Cuando tengas la foto: { src: '/images/perfil.jpg', alt: 'Retrato de Héctor Andrés León Pérez' }.
   paragraphs: [
-    'Soy Héctor Andrés León Pérez, estudiante de Ingeniería de Sistemas en la Universidad Libre de Barranquilla. Mi experiencia se ha construido en proyectos universitarios, investigación y hackatones.',
-    'Me interesa diseñar sistemas, comprender cómo se conectan sus piezas y explicarlos mediante diagramas. Quiero seguir profundizando en backend, arquitectura de software y AWS.',
+    'Estudio Ingeniería de Sistemas en la Universidad Libre de Barranquilla. Desarrollo backend en proyectos universitarios, investigación y hackatones; actualmente lidero un equipo de seis integrantes en un semillero de investigación.',
+  ],
+  motivations: [
+    'Entender cómo funcionan los sistemas.',
+    'Explicar ideas mediante diagramas.',
+    'Profundizar en arquitectura y AWS.',
+  ],
+  focusAreas: [
+    {
+      title: 'Desarrollo backend',
+      description: 'APIs, lógica de negocio e integración de servicios.',
+    },
+    {
+      title: 'Arquitectura de software',
+      description: 'Componentes, responsabilidades y sus relaciones.',
+    },
+    {
+      title: 'AWS y cloud',
+      description: 'Un área de interés y formación continua.',
+    },
   ],
   languages: [
-    'Inglés B2 · Oxford Online Placement Test, Colombo Americano. Evaluación de noviembre de 2023.',
+    'Inglés B2 · Oxford Online Placement Test (2023).',
   ],
 };
 

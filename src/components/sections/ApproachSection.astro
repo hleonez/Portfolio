@@ -10,6 +10,7 @@ const { content } = Astro.props;
 ---
 
 <ContentSection id="enfoque" title="Cómo diseño sistemas">
+  <slot />
   <p class="mb-6">{content.introduction}</p>
   <dl class="space-y-4">
     {content.principles.map((principle) => (

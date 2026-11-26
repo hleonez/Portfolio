@@ -15,6 +15,10 @@
   --text-hero--letter-spacing: -0.055em;
 }
 
+:root {
+  --site-header-height: 4rem;
+}
+
 @layer base {
   html {
     color-scheme: dark;

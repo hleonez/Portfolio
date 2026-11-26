@@ -1,23 +1,41 @@
 ---
-import type { HeroContent } from '../../data/portfolio';
+import type { AboutContent as AboutData, HeroContent } from '../../data/portfolio';
+import AboutContent from './AboutContent.astro';
 
 interface Props {
   content: HeroContent;
+  about: AboutData;
 }
 
-const { content } = Astro.props;
+const { content, about } = Astro.props;
 ---
 
-<section id="inicio" aria-labelledby="inicio-titulo" class="grid items-center gap-14 py-16 lg:min-h-[calc(100svh-6rem)] lg:grid-cols-2 lg:gap-16 lg:py-20">
-  <div>
-    <p class="mb-3 font-mono text-sm text-accent">{content.eyebrow}</p>
-    <p class="mb-7 text-lg">{content.name}</p>
-    <h1 id="inicio-titulo" class="max-w-2xl text-hero font-medium">
+<section id="inicio" aria-labelledby="inicio-titulo" class="intro">
+  <div class="intro-identity">
+    <p class="mb-2 font-mono text-sm text-accent">{content.eyebrow}</p>
+    <p class="mb-4 text-lg">{content.name}</p>
+    <h1 id="inicio-titulo" class="intro-title font-medium">
       {content.title}<br />
       <span class="text-muted">{content.subtitle}</span>
     </h1>
-    <p class="mt-7 max-w-md text-lg leading-relaxed text-muted">{content.description}</p>
-    <div class="mt-9 flex flex-wrap gap-6">
+    <div class="intro-photo">
+      {about.photo ? (
+        <img
+          src={about.photo.src}
+          alt={about.photo.alt}
+          width="480"
+          height="600"
+          loading="eager"
+          decoding="async"
+          class="h-full w-full object-cover"
+        />
+      ) : (
+        <div class="flex h-full items-center justify-center border border-line p-4 text-center text-sm text-muted">
+          Espacio para mi foto
+        </div>
+      )}
+    </div>
+    <div class="mt-4 flex flex-wrap gap-6">
       {content.links.map((link) => (
         <a href={link.href} class="inline-flex min-h-11 items-center border-b border-accent font-mono text-sm text-ink hover:text-accent">
           {link.label}
@@ -25,5 +43,43 @@ const { content } = Astro.props;
       ))}
     </div>
   </div>
-  <slot />
+  <AboutContent content={about} />
 </section>
+
+<style>
+  .intro {
+    display: grid;
+    gap: 2rem;
+    padding-block: 2rem;
+  }
+
+  .intro-identity {
+    min-width: 0;
+  }
+
+  .intro-title {
+    font-size: clamp(2rem, 4.2vw, 4rem);
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+  }
+
+  .intro-photo {
+    width: clamp(8rem, 20svh, 12rem);
+    aspect-ratio: 4 / 5;
+    margin-top: 1.25rem;
+  }
+
+  @media (min-width: 64rem) {
+    .intro {
+      min-height: calc(100svh - var(--site-header-height));
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      align-items: center;
+      gap: clamp(1.5rem, 3vw, 3rem);
+      padding-block: clamp(1rem, 3svh, 2rem);
+    }
+
+    .intro-title {
+      font-size: clamp(2rem, min(4.2vw, 7.5svh), 4rem);
+    }
+  }
+</style>
