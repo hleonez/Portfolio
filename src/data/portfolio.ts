@@ -14,17 +14,26 @@ export interface HeroContent {
   links: ContentLink[];
 }
 
+export interface ProjectImage {
+  src: string;
+  alt: string;
+}
+
 export interface Project {
   id: string;
   name: string;
   context: string;
   role: string;
   period: string;
+  need: string;
   summary: string;
   technologies: string[];
+  image: ProjectImage | null;
+  githubUrl: string | null;
+  productUrl: string | null;
+  architectureDiagram: ProjectImage | null;
   contributions: string[];
   results: string[];
-  links?: ContentLink[];
 }
 
 export interface ApproachContent {
@@ -91,9 +100,15 @@ export const projects: Project[] = [
     context: 'Hackathon Villas de San Pablo · Equipo de cuatro personas',
     role: 'Desarrollador backend principal',
     period: 'Noviembre de 2026',
+    need:
+      'Centralizar la información de los procesos de recolección, reciclaje y huertas de la Fundación Santo Domingo para apoyar su gestión.',
     summary:
       'Prototipo para centralizar procesos de recolección, reciclaje y huertas gestionados por la Fundación Santo Domingo, a partir de necesidades identificadas en campo.',
     technologies: ['FastAPI', 'API de Gemini', 'WhatsApp'],
+    image: null,
+    githubUrl: null,
+    productUrl: null,
+    architectureDiagram: null,
     contributions: [
       'Desarrollé el backend del prototipo con FastAPI.',
       'Integré un chatbot de WhatsApp con la API de Gemini.',
@@ -107,9 +122,15 @@ export const projects: Project[] = [
     context: 'Semillero de investigación · Universidad Libre, Barranquilla',
     role: 'Líder de desarrollo backend',
     period: 'Segundo semestre de 2026 – Actualidad',
+    need:
+      'Apoyar el acompañamiento en salud mental de estudiantes universitarios mediante herramientas de seguimiento emocional y apoyo.',
     summary:
       'Aplicación móvil en desarrollo para el acompañamiento en salud mental de estudiantes universitarios. La solución contempla un semáforo emocional y un chatbot de apoyo.',
     technologies: ['APIs REST'],
+    image: null,
+    githubUrl: null,
+    productUrl: null,
+    architectureDiagram: null,
     contributions: [
       'Coordino un equipo de seis integrantes, organizando tareas y revisando código.',
       'Evalúo propuestas técnicas y de arquitectura a partir de los requisitos del proyecto.',

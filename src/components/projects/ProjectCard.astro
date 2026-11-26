@@ -1,0 +1,88 @@
+---
+import type { Project } from '../../data/portfolio';
+import ProjectMedia from './ProjectMedia.astro';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const projectId = `proyecto-${project.id}`;
+---
+
+<article id={projectId} aria-labelledby={`${projectId}-titulo`} class="space-y-6 border-t border-line pt-6">
+  <header>
+    <h3 id={`${projectId}-titulo`} class="mb-2 text-xl font-medium">{project.name}</h3>
+    <p><strong>Mi rol:</strong> {project.role}</p>
+    <p class="text-muted">{project.context} · {project.period}</p>
+  </header>
+
+  <div class="grid items-start gap-6 md:grid-cols-2">
+    <div class="min-w-0 space-y-5">
+      <div>
+        <h4 class="mb-2 font-medium">Necesidad que cubre</h4>
+        <p>{project.need}</p>
+      </div>
+      <div>
+        <h4 class="mb-2 font-medium">El proyecto</h4>
+        <p>{project.summary}</p>
+      </div>
+      <div>
+        <h4 class="mb-2 font-medium">Tecnologías y servicios</h4>
+        {project.technologies.length > 0 ? (
+          <ul class="list-disc pl-5">
+            {project.technologies.map((technology) => <li>{technology}</li>)}
+          </ul>
+        ) : <p class="text-muted">Tecnologías por añadir.</p>}
+      </div>
+      <ul class="flex flex-wrap gap-x-6 gap-y-3" aria-label={`Enlaces de ${project.name}`}>
+        <li>
+          {project.githubUrl ? (
+            <a class="underline" href={project.githubUrl} aria-label={`Ver ${project.name} en GitHub`}>GitHub</a>
+          ) : <span class="text-muted">GitHub: enlace por añadir</span>}
+        </li>
+        {project.productUrl && (
+          <li><a class="underline" href={project.productUrl} aria-label={`Ver página o producto de ${project.name}`}>Ver producto</a></li>
+        )}
+      </ul>
+    </div>
+
+    <ProjectMedia
+      image={project.image}
+      caption="Imagen del proyecto"
+      captionId={`${projectId}-imagen`}
+      placeholder={`Espacio para una imagen de ${project.name}`}
+    />
+  </div>
+
+  <ProjectMedia
+    image={project.architectureDiagram}
+    caption="Arquitectura del proyecto"
+    captionId={`${projectId}-arquitectura`}
+    placeholder={`Espacio para el diagrama de arquitectura de ${project.name}`}
+  />
+
+  {(project.contributions.length > 0 || project.results.length > 0) && (
+    <details>
+      <summary class="cursor-pointer font-medium">Contribuciones y resultados</summary>
+      <div class="mt-4 space-y-4">
+        {project.contributions.length > 0 && (
+          <div>
+            <h4 class="mb-2 font-medium">Mi contribución</h4>
+            <ul class="list-disc space-y-1 pl-5">
+              {project.contributions.map((contribution) => <li>{contribution}</li>)}
+            </ul>
+          </div>
+        )}
+        {project.results.length > 0 && (
+          <div>
+            <h4 class="mb-2 font-medium">Resultados</h4>
+            <ul class="list-disc space-y-1 pl-5">
+              {project.results.map((result) => <li>{result}</li>)}
+            </ul>
+          </div>
+        )}
+      </div>
+    </details>
+  )}
+</article>

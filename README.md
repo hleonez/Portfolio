@@ -38,6 +38,7 @@ src/
   assets/               Imágenes y recursos procesados por Astro (cuando se incorporen)
   components/
     sections/           Secciones independientes de la página principal
+    projects/           Componente común de proyecto e imágenes
     react/              Islas interactivas de React
   data/                 Contenido editable y sus tipos de TypeScript
   layouts/              Estructura HTML y metadatos compartidos
@@ -66,7 +67,7 @@ El contenido está en **`src/data/portfolio.ts`**. Los componentes reciben esos 
 | --- | --- |
 | Título y descripción para buscadores | `site` |
 | Nombre, titular y enlaces del inicio | `hero` |
-| Proyectos y sus contribuciones/resultados | `projects` |
+| Proyectos, necesidad, tecnologías, imágenes, GitHub y producto | `projects` |
 | Enfoque técnico y tecnologías | `approach` |
 | Experiencia, reconocimientos y formación | `trajectory` |
 | Foto, biografía, motivaciones, áreas de enfoque e idiomas | `about` |
@@ -113,20 +114,47 @@ Dentro de `projects: Project[] = [ ... ]`, añade un objeto como este, separado 
   context: 'Proyecto personal',
   role: 'Desarrollador backend',
   period: '2027',
-  summary: 'Qué problema resuelve y para quién.',
+  need: 'La necesidad que tiene el usuario o la organización.',
+  summary: 'Qué construí para responder a esa necesidad.',
   technologies: ['Go', 'PostgreSQL'],
+  image: null,
+  githubUrl: null,
+  productUrl: null,
+  architectureDiagram: null,
   contributions: [
     'Qué parte implementé personalmente.',
     'Qué decisión técnica tomé y por qué.',
   ],
   results: ['Un resultado real que puedo explicar o demostrar.'],
-  // links es opcional. Añádelo cuando tengas una URL pública real.
 }
 ```
 
 El proyecto aparecerá automáticamente. Usa un `id` único, en minúsculas y con guiones. Se podrá enlazar directamente con `/#proyecto-mi-nuevo-proyecto`. El orden de los objetos determina el orden visible.
 
-Puedes dejar `results: []` mientras el proyecto esté en curso. Las listas vacías de tecnologías, contribuciones, resultados y enlaces no muestran su bloque. No es necesario inventar resultados ni añadir enlaces provisionales.
+Todos los proyectos usan `src/components/projects/ProjectCard.astro`. Este componente mantiene los mismos espacios para título, rol, necesidad, descripción, tecnologías, imagen, GitHub y arquitectura. Cambiarlo actualiza la presentación de todos los proyectos. `ProjectMedia.astro` es el componente compartido para la imagen y el diagrama.
+
+Los campos `image`, `githubUrl`, `productUrl` y `architectureDiagram` aceptan `null` mientras no tengas ese material. Se muestran espacios reservados para imagen y diagrama y un texto para GitHub; no se crean imágenes rotas ni enlaces provisionales. El enlace al producto solo aparece cuando completas `productUrl` con una URL pública real y que puedas compartir.
+
+Puedes dejar `results: []` mientras el proyecto esté en curso. Las contribuciones y resultados existentes se conservan en el desplegable «Contribuciones y resultados». Si ambas listas están vacías, el desplegable no se muestra.
+
+### Añadir imágenes y enlaces a un proyecto
+
+Crea una carpeta dentro de `public/projects/`, por ejemplo `public/projects/brota/`, y guarda allí una captura o foto y tu diagrama real de arquitectura. Después actualiza los campos del proyecto:
+
+```ts
+image: {
+  src: '/projects/brota/captura.webp',
+  alt: 'Descripción de lo que muestra la captura de Brota',
+},
+architectureDiagram: {
+  src: '/projects/brota/arquitectura.svg',
+  alt: 'Descripción de los componentes y conexiones del diagrama de Brota',
+},
+```
+
+Usa los nombres y extensiones de tus archivos reales. Las imágenes y los diagramas se muestran completos, sin recorte, en espacios de proporción 16:9. Para diagramas complejos, describe también sus relaciones principales en `alt`.
+
+Para GitHub, sustituye `githubUrl: null` por `githubUrl: 'URL real del repositorio'`. Para la página, demo o producto, sustituye `productUrl: null` por `productUrl: 'URL pública real'`. Si no está disponible para el público, déjalo en `null`. No se han inventado URLs ni diagramas para los proyectos actuales.
 
 ### Añadir una tecnología o un hito
 
@@ -150,7 +178,7 @@ El orden de estas listas también es manual; coloca los hitos nuevos donde quier
 Cada enlace tiene esta forma: `{ label: 'Texto del enlace', href: 'URL real' }`.
 
 - Añade tus redes a `contact.links`.
-- Añade repositorio o demo a la propiedad opcional `links` de un proyecto.
+- Añade el repositorio de un proyecto en `githubUrl` y su página o demo en `productUrl`.
 - Para un CV descargable, coloca una copia revisada para publicación en `public/cv.pdf` y añade `{ label: 'Descargar CV', href: '/cv.pdf' }` a `hero.links` o `contact.links`.
 - Usa rutas públicas como `/cv.pdf`, nunca rutas de tu ordenador como `C:/Users/...`.
 

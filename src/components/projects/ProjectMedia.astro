@@ -1,0 +1,31 @@
+---
+import type { ProjectImage } from '../../data/portfolio';
+
+interface Props {
+  image: ProjectImage | null;
+  caption: string;
+  captionId: string;
+  placeholder: string;
+}
+
+const { image, caption, captionId, placeholder } = Astro.props;
+---
+
+<figure aria-labelledby={captionId}>
+  <figcaption id={captionId} class="mb-3 font-medium">{caption}</figcaption>
+  <div class="flex aspect-video items-center justify-center border border-line">
+    {image ? (
+      <img
+        src={image.src}
+        alt={image.alt}
+        width="960"
+        height="540"
+        loading="lazy"
+        decoding="async"
+        class="h-full w-full object-contain"
+      />
+    ) : (
+      <p class="p-6 text-center text-muted">{placeholder}</p>
+    )}
+  </div>
+</figure>
