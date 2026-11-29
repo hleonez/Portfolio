@@ -13,95 +13,172 @@ const hasContext =
 {
   hasContext && (
     <section id="sobre-mi" aria-labelledby="sobre-mi-titulo" class="context-band">
-      <h2 id="sobre-mi-titulo">Sobre mí</h2>
-      <div class="context-grid">
-        {content.motivations.length > 0 && (
-          <div>
-            <h3>Qué me motiva</h3>
-            <ul>
-              {content.motivations.map((motivation) => <li>{motivation}</li>)}
-            </ul>
-          </div>
-        )}
-
-        {content.focusAreas.length > 0 && (
-          <div>
-            <h3>En qué me enfoco</h3>
-            <dl>
-              {content.focusAreas.map((area) => (
-                <div>
-                  <dt>{area.title}</dt>
-                  <dd>{area.description}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        )}
-
+      <header class="context-head">
+        <h2 id="sobre-mi-titulo">Sobre mí</h2>
         {content.languages.length > 0 && (
-          <div>
-            <h3>Idiomas</h3>
-            <ul>
-              {content.languages.map((language) => <li>{language}</li>)}
-            </ul>
-          </div>
+          <ul class="context-languages">
+            {content.languages.map((language) => <li>{language}</li>)}
+          </ul>
         )}
-      </div>
+      </header>
+
+      {(content.motivations.length > 0 || content.focusAreas.length > 0) && (
+        <div class="context-spread">
+          {content.motivations.length > 0 && (
+            <div class="context-motives">
+              <h3>Qué me motiva</h3>
+              <ul>
+                {content.motivations.map((motivation) => <li>{motivation}</li>)}
+              </ul>
+            </div>
+          )}
+
+          {content.focusAreas.length > 0 && (
+            <div class="context-focus">
+              <h3>En qué me enfoco</h3>
+              <dl>
+                {content.focusAreas.map((area) => (
+                  <div>
+                    <dt>{area.title}</dt>
+                    <dd>{area.description}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
+        </div>
+      )}
     </section>
   )
 }
 
 <style>
   .context-band {
+    container-type: inline-size;
+    container-name: sobre-mi;
     min-width: 0;
   }
 
-  .context-band h2 {
-    margin: 0 0 1rem;
-    font-size: 1.25rem;
-    font-weight: 500;
-    letter-spacing: -0.02em;
+  .context-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.65rem 2rem;
+    margin-bottom: 1.75rem;
   }
 
-  .context-grid {
+  .context-head h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .context-languages {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    max-width: 42ch;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--color-muted);
+    font-size: 0.95rem;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+
+  .context-spread {
     display: grid;
-    gap: 1.25rem 2rem;
+    gap: 2.25rem;
   }
 
   .context-band h3 {
-    margin: 0 0 0.45rem;
-    font-size: 1rem;
+    margin: 0 0 0.85rem;
+    color: var(--color-muted);
+    font-size: 0.95rem;
     font-weight: 500;
+    line-height: 1.3;
   }
 
-  .context-band ul,
-  .context-band dl {
+  .context-motives ul,
+  .context-focus dl {
     margin: 0;
     padding: 0;
+    list-style: none;
   }
 
-  .context-band ul {
-    padding-left: 1.15rem;
+  .context-motives li {
+    padding: 0.9rem 0 1rem;
+    border-top: 1px solid var(--color-line);
+    font-size: clamp(1.35rem, 2.4cqi, 1.85rem);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    text-wrap: balance;
   }
 
-  .context-band li + li,
-  .context-band dl > div + div {
-    margin-top: 0.35rem;
+  .context-motives li:last-child {
+    border-bottom: 1px solid var(--color-line);
   }
 
-  .context-band dd {
-    margin: 0.1rem 0 0;
+  .context-focus dl > div {
+    padding: 0.85rem 0 0.95rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .context-focus dl > div:last-child {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .context-focus dt {
+    color: var(--color-accent);
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  .context-focus dd {
+    max-width: 46ch;
+    margin: 0.3rem 0 0;
     color: var(--color-muted);
     line-height: 1.45;
   }
 
-  @media (min-width: 48rem) {
-    .context-grid {
-      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  @container sobre-mi (min-width: 40rem) {
+    .context-languages {
+      max-width: 54ch;
+      margin-left: auto;
+      text-align: right;
+    }
+  }
+
+  @container sobre-mi (min-width: 46rem) {
+    .context-spread:has(.context-motives):has(.context-focus) {
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      column-gap: clamp(2rem, 5cqi, 4rem);
+      align-items: stretch;
     }
 
-    .context-grid > :last-child:nth-child(odd) {
-      grid-column: 1 / -1;
+    .context-spread:has(.context-motives):has(.context-focus) :is(.context-motives, .context-focus) {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .context-spread:has(.context-motives):has(.context-focus) :is(.context-motives ul, .context-focus dl) {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+    }
+
+    .context-spread:has(.context-motives):has(.context-focus) :is(.context-motives li, .context-focus dl > div) {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
   }
 </style>
