@@ -93,15 +93,34 @@ const pad = (value: number) => String(value).padStart(2, '0');
         return -1;
       }
 
-      function closeArchitecture(card, restoreFocus) {
+      function closeArchitecture(card, restoreFocus, animate) {
         var panel = card.querySelector('[data-arch-panel]');
         var rest = card.querySelector('[data-arch-rest]');
         var openBtn = card.querySelector('[data-arch-open]');
         if (!panel || panel.hidden) return;
-        panel.hidden = true;
-        if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
-        if (rest) rest.inert = false;
-        if (restoreFocus && openBtn) openBtn.focus({ preventScroll: true });
+        if (panel._closeTimer) {
+          window.clearTimeout(panel._closeTimer);
+          panel._closeTimer = 0;
+        }
+
+        function finish() {
+          panel.hidden = true;
+          panel.removeAttribute('data-open');
+          if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+          if (rest) rest.inert = false;
+          if (restoreFocus && openBtn) openBtn.focus({ preventScroll: true });
+        }
+
+        if (animate === true && !reduceMotion.matches) {
+          panel.removeAttribute('data-open');
+          panel._closeTimer = window.setTimeout(function () {
+            panel._closeTimer = 0;
+            finish();
+          }, 300);
+          return;
+        }
+
+        finish();
       }
 
       function openArchitecture(card) {
@@ -110,6 +129,10 @@ const pad = (value: number) => String(value).padStart(2, '0');
         var openBtn = card.querySelector('[data-arch-open]');
         var closeBtn = card.querySelector('[data-arch-close]');
         if (!panel) return;
+        if (panel._closeTimer) {
+          window.clearTimeout(panel._closeTimer);
+          panel._closeTimer = 0;
+        }
         var details = card.querySelectorAll('details');
         var detailsWereOpen = false;
         for (var i = 0; i < details.length; i += 1) {
@@ -119,6 +142,15 @@ const pad = (value: number) => String(value).padStart(2, '0');
         panel.hidden = false;
         if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
         if (rest) rest.inert = true;
+        if (reduceMotion.matches) panel.setAttribute('data-open', 'true');
+        else {
+          panel.removeAttribute('data-open');
+          window.requestAnimationFrame(function () {
+            window.requestAnimationFrame(function () {
+              panel.setAttribute('data-open', 'true');
+            });
+          });
+        }
         if (detailsWereOpen || section.getBoundingClientRect().top < -1) {
           section.scrollIntoView({ block: 'start', behavior: 'auto' });
         }
@@ -147,6 +179,7 @@ const pad = (value: number) => String(value).padStart(2, '0');
           for (var c = 0; c < slides.length; c += 1) closeArchitecture(slides[c], false);
 
           var animate = options.animate === true && !reduceMotion.matches;
+          if (animate) section.setAttribute('data-settle', 'done');
           if (track) {
             if (animate) {
               track.setAttribute('data-direction', index > previousIndex ? 'next' : 'prev');
@@ -218,7 +251,7 @@ const pad = (value: number) => String(value).padStart(2, '0');
         var closer = target.closest('[data-arch-close]');
         if (closer && section.contains(closer)) {
           var closeCard = closer.closest('[data-project-id]');
-          if (closeCard) closeArchitecture(closeCard, true);
+          if (closeCard) closeArchitecture(closeCard, true, true);
         }
       });
 
@@ -238,7 +271,7 @@ const pad = (value: number) => String(value).padStart(2, '0');
           var panel = slides[i].querySelector('[data-arch-panel]');
           if (panel && !panel.hidden) {
             event.preventDefault();
-            closeArchitecture(slides[i], true);
+            closeArchitecture(slides[i], true, true);
             return;
           }
         }
@@ -266,6 +299,22 @@ const pad = (value: number) => String(value).padStart(2, '0');
         live.setAttribute('aria-live', 'polite');
       }
       announce = true;
+
+      if (!reduceMotion.matches && 'IntersectionObserver' in window) {
+        var settleTop = section.getBoundingClientRect().top;
+        if (settleTop > window.innerHeight * 0.85) {
+          section.setAttribute('data-settle', 'armed');
+          var settleObserver = new IntersectionObserver(function (entries) {
+            if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+            section.setAttribute('data-settle', 'run');
+            settleObserver.disconnect();
+          }, { threshold: 0.22, rootMargin: '0px 0px -8% 0px' });
+          settleObserver.observe(section);
+          section.addEventListener('animationend', function (event) {
+            if (event.animationName === 'project-frame-settle') section.setAttribute('data-settle', 'done');
+          });
+        }
+      }
     })();
   </script>
 </section>
@@ -279,7 +328,6 @@ const pad = (value: number) => String(value).padStart(2, '0');
     flex-direction: column;
     gap: var(--projects-gap);
     min-width: 0;
-    min-height: 100svh;
     padding-block: var(--projects-pad);
   }
 
@@ -335,6 +383,10 @@ const pad = (value: number) => String(value).padStart(2, '0');
     color: var(--color-ink);
   }
 
+  .projects-arrow {
+    transition: color 180ms ease, border-color 180ms ease;
+  }
+
   .projects-arrow:hover:not(:disabled) {
     border-color: var(--color-accent);
     color: var(--color-accent);
@@ -356,31 +408,64 @@ const pad = (value: number) => String(value).padStart(2, '0');
 
 <style is:global>
   @media (prefers-reduced-motion: no-preference) {
-    .projects-track[data-direction='next']:not([data-motion='instant']) .project-card.is-active {
-      animation: projects-enter-next 280ms ease;
+    .projects-stage[data-settle='armed'] .project-card.is-active .project-media-frame {
+      clip-path: inset(8% 5% 8% 5%);
+      filter: blur(8px);
     }
 
-    .projects-track[data-direction='prev']:not([data-motion='instant']) .project-card.is-active {
-      animation: projects-enter-prev 280ms ease;
+    .projects-stage[data-settle='run'] .project-card.is-active .project-media-frame {
+      animation: project-frame-settle 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .projects-track[data-direction='next']:not([data-motion='instant']) .project-card.is-active .project-media-frame {
+      animation: projects-enter-next 420ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .projects-track[data-direction='prev']:not([data-motion='instant']) .project-card.is-active .project-media-frame {
+      animation: projects-enter-prev 420ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .projects-track[data-direction='next']:not([data-motion='instant']) .project-card.is-active .project-copy {
+      animation: projects-enter-next 420ms cubic-bezier(0.16, 1, 0.3, 1) 70ms both;
+    }
+
+    .projects-track[data-direction='prev']:not([data-motion='instant']) .project-card.is-active .project-copy {
+      animation: projects-enter-prev 420ms cubic-bezier(0.16, 1, 0.3, 1) 70ms both;
+    }
+  }
+
+  @keyframes project-frame-settle {
+    from {
+      clip-path: inset(8% 5% 8% 5%);
+      filter: blur(8px);
+    }
+
+    to {
+      clip-path: inset(0);
+      filter: blur(0);
     }
   }
 
   @keyframes projects-enter-next {
     from {
-      transform: translateX(0.75rem);
+      opacity: 0.55;
+      transform: translateX(1.15rem);
     }
 
     to {
+      opacity: 1;
       transform: none;
     }
   }
 
   @keyframes projects-enter-prev {
     from {
-      transform: translateX(-0.75rem);
+      opacity: 0.55;
+      transform: translateX(-1.15rem);
     }
 
     to {
+      opacity: 1;
       transform: none;
     }
   }

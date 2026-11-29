@@ -69,11 +69,16 @@ const { image, caption, captionId, placeholder, variant = 'mast' } = Astro.props
   }
 
   .project-media-mast {
-    width: min(100%, calc(clamp(5.5rem, 16svh, 9.5rem) * 16 / 9));
+    width: 100%;
   }
 
   .project-media-mast .project-media-frame {
+    width: 100%;
     aspect-ratio: 16 / 9;
+  }
+
+  .project-media-mast .project-media-placeholder {
+    max-width: 28rem;
   }
 
   .project-media-panel {

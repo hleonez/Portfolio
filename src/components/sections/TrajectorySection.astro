@@ -280,8 +280,7 @@ const initialGroup = Math.max(
     gap: clamp(0.7rem, 1.5svh, 1rem);
     min-width: 0;
     max-width: 100%;
-    min-height: 100svh;
-    padding-block: clamp(0.75rem, 2svh, 1.15rem);
+    padding-block: 0;
   }
 
   .trajectory-head {
@@ -327,6 +326,11 @@ const initialGroup = Math.max(
     padding: 0.4rem 0.85rem;
     color: var(--color-ink);
     line-height: 1.2;
+  }
+
+  .trajectory-cat,
+  .trajectory-row {
+    transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease;
   }
 
   .trajectory-cat:hover,
@@ -500,19 +504,17 @@ const initialGroup = Math.max(
 
   @media (prefers-reduced-motion: no-preference) {
     .trajectory-card:not([data-motion='instant']) .trajectory-panel:not([hidden]) {
-      animation: trajectory-enter 240ms ease;
+      animation: trajectory-enter 180ms ease;
     }
   }
 
   @keyframes trajectory-enter {
     from {
       opacity: 0;
-      transform: translateY(0.35rem);
     }
 
     to {
       opacity: 1;
-      transform: none;
     }
   }
 </style>

@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FocusDiagram from '../components/react/FocusDiagram';
 import HeroSection from '../components/sections/HeroSection.astro';
+import AboutContent from '../components/sections/AboutContent.astro';
 import ProjectsSection from '../components/sections/ProjectsSection.astro';
 import ApproachSection from '../components/sections/ApproachSection.astro';
 import TrajectorySection from '../components/sections/TrajectorySection.astro';
@@ -19,9 +20,10 @@ import { site, hero, projects, approach, trajectory, about, contact } from '../d
       <span class="hidden font-mono text-sm text-muted sm:block">Backend / Arquitectura / Cloud</span>
     </header>
 
-    <main id="contenido">
+    <main id="contenido" class="page-flow">
       <HeroSection content={hero} about={about} />
       <ProjectsSection projects={projects} />
+      <AboutContent content={about} />
       <ApproachSection content={approach}>
         <FocusDiagram
           stages={approach.stages}
@@ -36,3 +38,16 @@ import { site, hero, projects, approach, trajectory, about, contact } from '../d
     </main>
   </div>
 </BaseLayout>
+
+<style>
+  .page-flow {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(3.25rem, 8svh, 5.5rem);
+    padding-bottom: clamp(3rem, 8svh, 5rem);
+  }
+
+  .page-flow :global(section[id]) {
+    scroll-margin-top: 1.25rem;
+  }
+</style>

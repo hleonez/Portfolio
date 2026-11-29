@@ -25,6 +25,9 @@
     background: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scrollbar-color: var(--color-line) var(--color-paper);
+    scrollbar-width: thin;
   }
 
   body {
@@ -45,6 +48,10 @@
   button {
     cursor: pointer;
   }
+
+  a {
+    text-underline-offset: 0.22em;
+  }
 }
 
 @utility notebook-grid {
@@ -55,11 +62,15 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
   }
 }

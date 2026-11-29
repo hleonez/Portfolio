@@ -6,44 +6,102 @@ interface Props {
 }
 
 const { content } = Astro.props;
+const hasContext =
+  content.motivations.length > 0 || content.focusAreas.length > 0 || content.languages.length > 0;
 ---
 
-<div id="sobre-mi" class="min-w-0 space-y-4 leading-snug">
-  <div class="space-y-3">
-    {content.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-  </div>
+{
+  hasContext && (
+    <section id="sobre-mi" aria-labelledby="sobre-mi-titulo" class="context-band">
+      <h2 id="sobre-mi-titulo">Sobre mí</h2>
+      <div class="context-grid">
+        {content.motivations.length > 0 && (
+          <div>
+            <h3>Qué me motiva</h3>
+            <ul>
+              {content.motivations.map((motivation) => <li>{motivation}</li>)}
+            </ul>
+          </div>
+        )}
 
-  <div class="grid gap-5 sm:grid-cols-2">
-    {content.motivations.length > 0 && (
-      <div>
-        <h2 class="mb-2 text-base font-medium">Qué me motiva</h2>
-        <ul class="list-disc space-y-1 pl-5">
-          {content.motivations.map((motivation) => <li>{motivation}</li>)}
-        </ul>
+        {content.focusAreas.length > 0 && (
+          <div>
+            <h3>En qué me enfoco</h3>
+            <dl>
+              {content.focusAreas.map((area) => (
+                <div>
+                  <dt>{area.title}</dt>
+                  <dd>{area.description}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )}
+
+        {content.languages.length > 0 && (
+          <div>
+            <h3>Idiomas</h3>
+            <ul>
+              {content.languages.map((language) => <li>{language}</li>)}
+            </ul>
+          </div>
+        )}
       </div>
-    )}
+    </section>
+  )
+}
 
-    {content.focusAreas.length > 0 && (
-      <div>
-        <h2 class="mb-2 text-base font-medium">En qué me enfoco</h2>
-        <dl class="space-y-2">
-          {content.focusAreas.map((area) => (
-            <div>
-              <dt class="font-medium">{area.title}</dt>
-              <dd>{area.description}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    )}
-  </div>
+<style>
+  .context-band {
+    min-width: 0;
+  }
 
-  {content.languages.length > 0 && (
-    <div>
-      <h2 class="mb-1 text-base font-medium">Idiomas</h2>
-      <ul>
-        {content.languages.map((language) => <li>{language}</li>)}
-      </ul>
-    </div>
-  )}
-</div>
+  .context-band h2 {
+    margin: 0 0 1rem;
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .context-grid {
+    display: grid;
+    gap: 1.25rem 2rem;
+  }
+
+  .context-band h3 {
+    margin: 0 0 0.45rem;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .context-band ul,
+  .context-band dl {
+    margin: 0;
+    padding: 0;
+  }
+
+  .context-band ul {
+    padding-left: 1.15rem;
+  }
+
+  .context-band li + li,
+  .context-band dl > div + div {
+    margin-top: 0.35rem;
+  }
+
+  .context-band dd {
+    margin: 0.1rem 0 0;
+    color: var(--color-muted);
+    line-height: 1.45;
+  }
+
+  @media (min-width: 48rem) {
+    .context-grid {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    }
+
+    .context-grid > :last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
