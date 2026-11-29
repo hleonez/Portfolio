@@ -55,8 +55,8 @@ El layout recibe `title` y `description`, declara el idioma español y ofrece un
 Después de `npm run check` y `npm run build`, ejecutar `npm run preview` y comprobar:
 
 1. El tema oscuro y los acentos ámbar se ven correctamente.
-2. Elegir Backend o AWS / Cloud cambia la descripción y el nodo seleccionado.
-3. Con Tab y Enter/Espacio se pueden recorrer y activar los tres nodos.
+2. Elegir una etapa (Discover, Model, Architect, Build, Validate o Evolve) cambia la línea viva y marca esa etapa con el acento ámbar.
+3. Con Tab se entra al diagrama. Las flechas recorren las etapas cuando el foco está ahí; Enter o Espacio activan el botón enfocado.
 4. La página cabe en una pantalla móvil sin desplazamiento horizontal.
 
 ## Cómo añadir y actualizar información
@@ -72,7 +72,7 @@ El contenido está en **`src/data/portfolio.ts`**. Los componentes reciben esos 
 | Experiencia, reconocimientos y formación | `trajectory` |
 | Foto, biografía, motivaciones, áreas de enfoque e idiomas | `about` |
 | Correo, redes y CV público | `contact` |
-| Textos de los tres nodos del diagrama técnico | `focusAreas` |
+| Etapas del diagrama y principios | `approach.stages` y `approach.principles` |
 
 ### Actualizar la portada y Sobre mí
 
@@ -101,7 +101,7 @@ El espacio usa proporción vertical 4:5. La foto se recorta para cubrirlo, así 
 
 En computador, la portada distribuye el titular, la foto y las acciones en una columna, y la presentación, las motivaciones, las áreas e idiomas en otra. La foto va debajo del titular. Su altura mínima ocupa la ventana descontando la cabecera; el tamaño del titular, de la foto y los espacios se adapta también a la altura disponible. En móvil el contenido se apila y se recorre con scroll. Si añades mucho más texto o aumentas el zoom, el bloque crece para mantener el contenido accesible, sin recortarlo ni crear un scroll interior.
 
-Las listas vacías de motivaciones, áreas de enfoque e idiomas ocultan sus respectivos bloques. `approach` conserva el detalle técnico y las herramientas de Cómo diseño sistemas, donde ahora se muestra el diagrama interactivo.
+Las listas vacías de motivaciones, áreas de enfoque e idiomas ocultan sus respectivos bloques. Backend, arquitectura y cloud ya no son el marco de Cómo diseño sistemas: aparecen, en pequeño, dentro de Architect. `approach` guarda la frase inicial, las etapas, la nota de la IA, los principios y las tecnologías.
 
 ### Añadir un proyecto
 
@@ -214,7 +214,7 @@ const { notes } = Astro.props;
 
 Después exporta `notes` desde el archivo de datos, importa ambos en `index.astro` y coloca `<NotesSection notes={notes} />` donde corresponda. Usa un `id` de sección único. `ContentSection` aporta el título, el ancla y la estructura compartida; también puedes sustituirlo al rediseñar.
 
-El diagrama React conserva sus tres posiciones actuales. Puedes editar los textos de `focusAreas` sin cambiar sus identificadores (`architecture`, `backend`, `cloud`). Añadir más nodos requerirá adaptar ese componente cuando se diseñe el diagrama definitivo.
+Editar una etapa o un principio en `approach` actualiza el diagrama y la franja. Cada etapa tiene `id`, `number`, `name` (en inglés) y `description` (la línea viva, en español). Architect incluye `facets` para el desglose pequeño: Backend, Data, Cloud y Security. Cada principio tiene `title` y una frase corta en `description`. La banda inferior usa `aiLabel` y `aiNote`; la nota bajo la línea viva está en `practiceNote`.
 
 ### Comprobar un cambio
 
@@ -231,6 +231,6 @@ TypeScript avisa si falta un campo requerido o tiene un tipo incorrecto. Revisa 
 
 La página tiene cinco secciones: portada con Sobre mí integrado, proyectos, enfoque técnico, trayectoria y contacto. El contenido inicial está basado en la hoja de vida facilitada. Se mantiene el tema existente, con estructura y espaciado básicos. Los proyectos se recorren de uno en uno en un carrusel de una pantalla; sus casos de estudio con rutas propias se podrán incorporar más adelante.
 
-El diagrama representa áreas de interés, no una arquitectura desplegada ni certificaciones. Antes de publicar, revisa los textos, los periodos y los datos de contacto que quieras hacer públicos.
+El diagrama de Cómo diseño sistemas describe un proceso de trabajo, no una arquitectura desplegada ni certificaciones. Validar y evolucionar se presentan como prácticas en consolidación. Antes de publicar, revisa los textos, los periodos y los datos de contacto que quieras hacer públicos.
 
 No requiere variables de entorno, base de datos ni servidor en producción. El despliegue en AWS se definirá en una etapa posterior; `dist/` es el resultado estático que se publicará.

@@ -36,8 +36,20 @@ export interface Project {
   results: string[];
 }
 
+export interface ApproachStage {
+  id: string;
+  number: string;
+  name: string;
+  description: string;
+  facets?: string[];
+}
+
 export interface ApproachContent {
   introduction: string;
+  aiLabel: string;
+  aiNote: string;
+  practiceNote: string;
+  stages: ApproachStage[];
   principles: { title: string; description: string }[];
   technologies: { category: string; items: string[] }[];
 }
@@ -67,13 +79,6 @@ export interface ContactContent {
   introduction: string;
   email: string;
   links: ContentLink[];
-}
-
-export interface FocusArea {
-  id: 'architecture' | 'backend' | 'cloud';
-  label: string;
-  title: string;
-  description: string;
 }
 
 export const site = {
@@ -142,23 +147,58 @@ export const projects: Project[] = [
 
 export const approach: ApproachContent = {
   introduction:
-    'Me gusta interpretar los sistemas mediante diagramas: entender sus componentes, sus relaciones y las decisiones que les dan forma.',
+    'El proceso empieza por el problema, sigue por descomponerlo y cierra en ciclos de construir, validar y mejorar.',
+  aiLabel: 'AI-Assisted Engineering',
+  aiNote: 'La IA explora, investiga y revisa; el criterio sigue siendo de la persona.',
+  practiceNote:
+    'Validar y evolucionar son prácticas que estoy consolidando, no un proceso cerrado en cada proyecto.',
+  stages: [
+    {
+      id: 'discover',
+      number: '01',
+      name: 'Discover',
+      description: 'comprender el problema, el contexto y quién lo necesita.',
+    },
+    {
+      id: 'model',
+      number: '02',
+      name: 'Model',
+      description: 'separar dominios, módulos y responsabilidades antes de elegir herramientas.',
+    },
+    {
+      id: 'architect',
+      number: '03',
+      name: 'Architect',
+      description:
+        'comparar coste, complejidad y lo que el problema pide. En Brota pesaron la conectividad y el coste; en Movafy, los límites de un sistema con varios inquilinos.',
+      facets: ['Backend', 'Data', 'Cloud', 'Security'],
+    },
+    {
+      id: 'build',
+      number: '04',
+      name: 'Build',
+      description: 'definir módulos, implementar y revisar. En REST-APP, coordinar al equipo y el código.',
+    },
+    {
+      id: 'validate',
+      number: '05',
+      name: 'Validate',
+      description: 'comprobar que sea coherente, seguro y mantenible.',
+    },
+    {
+      id: 'evolve',
+      number: '06',
+      name: 'Evolve',
+      description: 'corregir, simplificar y adaptar el sistema cuando cambian las necesidades.',
+    },
+  ],
   principles: [
-    {
-      title: 'Backend e integración',
-      description:
-        'Desarrollo de APIs REST, webhooks e integración de servicios externos, incluyendo servicios de inteligencia artificial.',
-    },
-    {
-      title: 'Decisiones de arquitectura',
-      description:
-        'Interés en representar sistemas y evaluar propuestas técnicas a partir de los requisitos de cada proyecto.',
-    },
-    {
-      title: 'Cloud',
-      description:
-        'Formación en fundamentos de AWS e interés en profundizar en arquitectura e infraestructura cloud.',
-    },
+    { title: 'Primero el problema', description: 'Entiendo la necesidad antes.' },
+    { title: 'Modularidad', description: 'Separo dominios y responsabilidades.' },
+    { title: 'Ingeniería pragmática', description: 'Elijo lo que el problema pide.' },
+    { title: 'Criterio humano con apoyo de IA', description: 'Decido yo; la IA apoya.' },
+    { title: 'Calidad desde el diseño', description: 'Coherente, seguro y mantenible.' },
+    { title: 'Mejora continua', description: 'Corrijo, simplifico y adapto.' },
   ],
   technologies: [
     { category: 'Lenguajes', items: ['Python', 'Go', 'TypeScript', 'JavaScript', 'Java'] },
@@ -271,27 +311,3 @@ export const contact: ContactContent = {
   email: 'handreslperez@gmail.com',
   links: [], // Añade aquí tus URLs reales de GitHub, LinkedIn o tu CV público.
 };
-
-export const focusAreas: FocusArea[] = [
-  {
-    id: 'architecture',
-    label: 'Arquitectura',
-    title: 'Entender las piezas y sus relaciones.',
-    description:
-      'Me interesa representar sistemas con diagramas y explicar las decisiones que les dan forma.',
-  },
-  {
-    id: 'backend',
-    label: 'Backend',
-    title: 'Construir lo que hace funcionar un sistema.',
-    description:
-      'Mi enfoque principal es el backend: APIs, lógica de negocio y la forma en que se conectan los datos.',
-  },
-  {
-    id: 'cloud',
-    label: 'AWS / Cloud',
-    title: 'Pensar también en dónde vive el software.',
-    description:
-      'AWS es una de mis áreas de interés: infraestructura y servicios para llevar un sistema a la nube.',
-  },
-];

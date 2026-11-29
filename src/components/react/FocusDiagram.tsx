@@ -1,83 +1,100 @@
-import { useState } from 'react';
-import type { FocusArea } from '../../data/portfolio';
-
-const positions: Record<FocusArea['id'], string> = {
-  architecture: 'top-[10%] left-1/2',
-  backend: 'top-[65%] left-[24%]',
-  cloud: 'top-[65%] left-[76%]',
-};
+import { useId, useRef, useState } from 'react';
+import type { ApproachStage } from '../../data/portfolio';
 
 interface Props {
-  areas: FocusArea[];
+  stages: ApproachStage[];
+  aiLabel: string;
+  aiNote: string;
+  practiceNote: string;
 }
 
-export default function FocusDiagram({ areas }: Props) {
-  const [selectedId, setSelectedId] = useState<FocusArea['id']>('architecture');
-  const selected = areas.find((area) => area.id === selectedId) ?? areas[0];
+export default function FocusDiagram({ stages, aiLabel, aiNote, practiceNote }: Props) {
+  const liveId = useId();
+  const buttons = useRef<Array<HTMLButtonElement | null>>([]);
+  const [selectedId, setSelectedId] = useState(stages[0]?.id ?? '');
+  const selected = stages.find((stage) => stage.id === selectedId) ?? stages[0];
 
   if (!selected) return null;
 
+  function choose(index: number) {
+    const stage = stages[index];
+    if (!stage) return;
+    setSelectedId(stage.id);
+    buttons.current[index]?.focus();
+  }
+
+  function onKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const current = stages.findIndex((stage) => stage.id === selected.id);
+    if (current < 0) return;
+
+    let next = current;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (current + 1) % stages.length;
+    else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (current - 1 + stages.length) % stages.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = stages.length - 1;
+    else return;
+
+    event.preventDefault();
+    choose(next);
+  }
+
   return (
-    <section
-      id="mapa-enfoque"
-      aria-labelledby="focus-heading"
-      className="scroll-mt-6 border border-line bg-panel/80"
-    >
-      <div className="border-b border-line px-5 py-4 sm:px-7">
-        <h2 id="focus-heading" className="font-mono text-sm text-muted">
-          Áreas de enfoque
-        </h2>
-      </div>
-
+    <div className="flow-root">
       <div
+        className="flow-board notebook-grid"
         role="group"
-        aria-label="Selecciona un área para conocer mi enfoque"
-        className="notebook-grid relative mx-3 mt-5 aspect-[1.65] sm:mx-5"
+        aria-label="Etapas para diseñar un sistema"
+        onKeyDown={onKeyDown}
       >
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 100 100"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-0 h-full w-full text-line"
-        >
-          <path
-            d="M 50 20 V 48 M 24 65 V 48 H 76 V 65"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1"
-            vectorEffect="non-scaling-stroke"
-          />
-        </svg>
-
-        {areas.map((area) => (
-          <button
-            key={area.id}
-            type="button"
-            aria-pressed={selected.id === area.id}
-            aria-controls="focus-description"
-            onClick={() => setSelectedId(area.id)}
-            className={`absolute -translate-x-1/2 border bg-paper px-3 py-3 font-mono text-sm whitespace-nowrap transition-colors sm:px-5 ${positions[area.id]} ${
-              selected.id === area.id
-                ? 'border-accent text-accent'
-                : 'border-line text-ink hover:border-muted'
-            }`}
-          >
-            {area.label}
-          </button>
-        ))}
+        <div className="flow-main">
+          <div className="flow-loop" aria-hidden="true">
+            <span className="flow-loop-bar" />
+          </div>
+          <div className="flow-row">
+            <span className="flow-rail" aria-hidden="true" />
+            <ol className="flow-stages">
+              {stages.map((stage, index) => {
+                const pressed = stage.id === selected.id;
+                return (
+                  <li key={stage.id} className="flow-stage">
+                    <button
+                      ref={(node) => {
+                        buttons.current[index] = node;
+                      }}
+                      type="button"
+                      className="flow-node"
+                      aria-pressed={pressed}
+                      aria-controls={liveId}
+                      onClick={() => setSelectedId(stage.id)}
+                    >
+                      <span className="flow-number">{stage.number}</span>
+                      <span className="flow-name">{stage.name}</span>
+                    </button>
+                    {stage.facets && stage.facets.length > 0 && (
+                      <ul className="flow-facets" aria-label={`Dentro de ${stage.name}`}>
+                        {stage.facets.map((facet) => (
+                          <li key={facet}>{facet}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        </div>
+        <div className="flow-ai">
+          <p className="flow-ai-label">{aiLabel}</p>
+          <p className="flow-ai-note">{aiNote}</p>
+        </div>
       </div>
 
-      <div
-        id="focus-description"
-        aria-live="polite"
-        aria-atomic="true"
-        className="min-h-48 border-t border-line px-5 py-6 sm:px-7"
-      >
-        <h3 className="mb-3 text-lg font-medium">{selected.title}</h3>
-        <p className="max-w-prose text-base leading-relaxed text-muted">
-          {selected.description}
-        </p>
-      </div>
-    </section>
+      <p id={liveId} className="flow-live" aria-live="polite" aria-atomic="true">
+        <span className="flow-live-name">{selected.name}</span>
+        <span className="flow-live-text">{selected.description}</span>
+      </p>
+      <p className="flow-practice">{practiceNote}</p>
+    </div>
   );
 }

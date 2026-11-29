@@ -1,6 +1,5 @@
 ---
 import type { ApproachContent } from '../../data/portfolio';
-import ContentSection from './ContentSection.astro';
 
 interface Props {
   content: ApproachContent;
@@ -9,28 +8,494 @@ interface Props {
 const { content } = Astro.props;
 ---
 
-<ContentSection id="enfoque" title="Cómo diseño sistemas">
-  <slot />
-  <p class="mb-6">{content.introduction}</p>
-  <dl class="space-y-4">
-    {content.principles.map((principle) => (
-      <div>
-        <dt class="font-medium">{principle.title}</dt>
-        <dd>{principle.description}</dd>
-      </div>
-    ))}
-  </dl>
+<section id="enfoque" class="approach-stage" aria-labelledby="enfoque-titulo">
+  <header class="approach-head">
+    <h2 id="enfoque-titulo">Cómo diseño sistemas</h2>
+    <p>{content.introduction}</p>
+  </header>
+
+  <div class="approach-diagram">
+    <slot />
+  </div>
+
+  <div class="approach-principles">
+    <h3 class="sr-only">Principios</h3>
+    <dl>
+      {content.principles.map((principle) => (
+        <div>
+          <dt>{principle.title}</dt>
+          <dd>{principle.description}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+
   {content.technologies.length > 0 && (
-    <div class="mt-6">
-      <h3 class="mb-3 text-xl font-medium">Tecnologías y herramientas</h3>
-      <dl class="space-y-3">
+    <details class="approach-tools">
+      <summary>Tecnologías y herramientas</summary>
+      <dl>
         {content.technologies.map((group) => (
           <div>
-            <dt class="font-medium">{group.category}</dt>
+            <dt>{group.category}</dt>
             <dd>{group.items.join(', ')}</dd>
           </div>
         ))}
       </dl>
-    </div>
+    </details>
   )}
-</ContentSection>
+</section>
+
+<style>
+  .approach-stage {
+    --approach-gap: clamp(0.6rem, 1.4svh, 0.95rem);
+    display: flex;
+    flex-direction: column;
+    gap: var(--approach-gap);
+    min-width: 0;
+    min-height: 100svh;
+    padding-block: clamp(0.75rem, 2svh, 1.15rem);
+    container-type: inline-size;
+    container-name: enfoque;
+  }
+
+  .approach-head {
+    flex: none;
+    max-width: 68rem;
+  }
+
+  .approach-head h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .approach-head p {
+    margin: 0.3rem 0 0;
+    line-height: 1.45;
+  }
+
+  .approach-diagram {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .approach-diagram > :global(astro-island) {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .approach-principles {
+    flex: none;
+    min-width: 0;
+  }
+
+  .approach-principles dl {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    margin: 0;
+    border-top: 1px solid var(--color-line);
+    border-left: 1px solid var(--color-line);
+  }
+
+  .approach-principles dl > div {
+    min-width: 0;
+    padding: 0.5rem 0.65rem 0.6rem;
+    border-right: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .approach-principles dt {
+    font-size: 0.82rem;
+    font-weight: 500;
+    line-height: 1.25;
+    overflow-wrap: break-word;
+  }
+
+  .approach-principles dd {
+    margin: 0.18rem 0 0;
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    line-height: 1.3;
+    overflow-wrap: break-word;
+  }
+
+  .approach-tools {
+    flex: none;
+    min-width: 0;
+    border: 1px solid var(--color-line);
+  }
+
+  .approach-tools summary {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 2.75rem;
+    padding: 0.45rem 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .approach-tools summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .approach-tools summary::before {
+    content: '+';
+    width: 0.9rem;
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-weight: 400;
+  }
+
+  .approach-tools[open] summary {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .approach-tools[open] summary::before {
+    content: '–';
+  }
+
+  .approach-tools dl {
+    display: grid;
+    gap: 0.7rem;
+    margin: 0;
+    padding: 0.75rem 0.9rem 0.9rem;
+  }
+
+  .approach-tools dt {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+  }
+
+  .approach-tools dd {
+    margin: 0.12rem 0 0;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .approach-stage :global(.flow-root) {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    gap: 0.55rem;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .approach-stage :global(.flow-board) {
+    --node-h: 3.15rem;
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.85rem;
+    min-width: 0;
+    min-height: 12.5rem;
+    border: 1px solid var(--color-line);
+    background-color: color-mix(in srgb, var(--color-panel) 82%, transparent);
+    padding: clamp(0.75rem, 1.8svh, 1.15rem) clamp(0.7rem, 1.4vw, 1.1rem) clamp(0.7rem, 1.5svh, 0.95rem);
+  }
+
+  .approach-stage :global(.flow-main) {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+  }
+
+  .approach-stage :global(.flow-loop) {
+    position: relative;
+    height: 0.95rem;
+    margin: 0 calc(100% / 12) 0.7rem;
+    opacity: 0.72;
+    pointer-events: none;
+  }
+
+  .approach-stage :global(.flow-loop-bar) {
+    display: block;
+    height: 100%;
+    border: 1px dashed var(--color-muted);
+    border-bottom: 0;
+  }
+
+  .approach-stage :global(.flow-loop)::after {
+    content: '';
+    position: absolute;
+    left: -0.28rem;
+    bottom: -0.38rem;
+    width: 0.42rem;
+    height: 0.42rem;
+    border-right: 1px solid var(--color-muted);
+    border-bottom: 1px solid var(--color-muted);
+    transform: rotate(45deg);
+  }
+
+  .approach-stage :global(.flow-row) {
+    position: relative;
+    min-width: 0;
+  }
+
+  .approach-stage :global(.flow-rail) {
+    display: none;
+  }
+
+  .approach-stage :global(.flow-stages) {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .approach-stage :global(.flow-stages)::before {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    top: calc(var(--node-h) / 2);
+    left: calc(100% / 12);
+    right: calc(100% / 12);
+    height: 1px;
+    background: var(--color-line);
+  }
+
+  .approach-stage :global(.flow-stage) {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    padding-inline: 0.35rem;
+  }
+
+  .approach-stage :global(.flow-node) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.12rem;
+    width: 100%;
+    max-width: 8.75rem;
+    min-height: var(--node-h);
+    border: 1px solid var(--color-line);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    padding: 0.4rem 0.45rem 0.5rem;
+    font-family: var(--font-mono);
+    line-height: 1.15;
+    text-align: center;
+  }
+
+  .approach-stage :global(.flow-node:hover) {
+    border-color: var(--color-muted);
+  }
+
+  .approach-stage :global(.flow-node[aria-pressed='true']) {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .approach-stage :global(.flow-node[aria-pressed='true']:hover) {
+    border-color: var(--color-accent);
+  }
+
+  .approach-stage :global(.flow-number) {
+    color: var(--color-muted);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+  }
+
+  .approach-stage :global(.flow-node[aria-pressed='true'] .flow-number) {
+    color: var(--color-accent);
+  }
+
+  .approach-stage :global(.flow-name) {
+    font-size: 0.92rem;
+    letter-spacing: -0.02em;
+  }
+
+  .approach-stage :global(.flow-facets) {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.22rem;
+    width: min(100%, 8.75rem);
+    margin: 0.55rem 0 0;
+    padding: 0.4rem 0 0;
+    list-style: none;
+  }
+
+  .approach-stage :global(.flow-facets)::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 1px;
+    height: 0.4rem;
+    background: var(--color-line);
+  }
+
+  .approach-stage :global(.flow-facets li) {
+    border: 1px dashed var(--color-line);
+    color: var(--color-muted);
+    padding: 0.14rem 0.15rem;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .approach-stage :global(.flow-ai) {
+    flex: none;
+    border: 1px dashed var(--color-line);
+    padding: 0.5rem 0.85rem 0.6rem;
+    text-align: center;
+  }
+
+  .approach-stage :global(.flow-ai-label) {
+    margin: 0;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .approach-stage :global(.flow-ai-note) {
+    margin: 0.22rem 0 0;
+    color: var(--color-muted);
+    font-size: 0.84rem;
+    line-height: 1.35;
+  }
+
+  .approach-stage :global(.flow-live) {
+    flex: none;
+    margin: 0;
+    max-width: 70rem;
+    min-height: 2.7em;
+    font-size: 0.98rem;
+    line-height: 1.45;
+  }
+
+  .approach-stage :global(.flow-live-name) {
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    letter-spacing: -0.02em;
+  }
+
+  .approach-stage :global(.flow-live-name)::after {
+    content: ' — ';
+    color: var(--color-muted);
+  }
+
+  .approach-stage :global(.flow-practice) {
+    flex: none;
+    margin: -0.15rem 0 0;
+    max-width: 70rem;
+    color: var(--color-muted);
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+
+  @container enfoque (max-width: 52rem) {
+    .approach-principles dl {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @container enfoque (max-width: 32rem) {
+    .approach-principles dl {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 860px) {
+    .approach-stage :global(.flow-loop) {
+      display: none;
+    }
+
+    .approach-stage :global(.flow-board) {
+      min-height: 0;
+    }
+
+    .approach-stage :global(.flow-row) {
+      width: min(100%, 15.5rem);
+      margin-inline: auto;
+      padding-left: 1.15rem;
+    }
+
+    .approach-stage :global(.flow-rail) {
+      display: block;
+      position: absolute;
+      z-index: 0;
+      top: 0.7rem;
+      bottom: 0.7rem;
+      left: 0.15rem;
+      width: 0.7rem;
+      border-top: 1px dashed var(--color-muted);
+      border-bottom: 1px dashed var(--color-muted);
+      border-left: 1px dashed var(--color-muted);
+      opacity: 0.72;
+      pointer-events: none;
+    }
+
+    .approach-stage :global(.flow-rail)::after {
+      content: '';
+      position: absolute;
+      top: -0.32rem;
+      left: -0.2rem;
+      width: 0.4rem;
+      height: 0.4rem;
+      border-right: 1px solid var(--color-muted);
+      border-bottom: 1px solid var(--color-muted);
+      transform: rotate(-135deg);
+    }
+
+    .approach-stage :global(.flow-stages) {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.7rem;
+    }
+
+    .approach-stage :global(.flow-stages)::before {
+      display: none;
+    }
+
+    .approach-stage :global(.flow-stage) {
+      flex: none;
+      width: 100%;
+      padding-inline: 0;
+    }
+
+    .approach-stage :global(.flow-stage:not(:first-child))::before {
+      content: '';
+      position: absolute;
+      top: -0.7rem;
+      left: 50%;
+      width: 1px;
+      height: 0.7rem;
+      background: var(--color-line);
+    }
+
+    .approach-stage :global(.flow-node),
+    .approach-stage :global(.flow-facets) {
+      width: 100%;
+      max-width: none;
+    }
+  }
+</style>
