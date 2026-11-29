@@ -1,6 +1,5 @@
 ---
 import type { Project } from '../../data/portfolio';
-import ContentSection from './ContentSection.astro';
 import ProjectCard from '../projects/ProjectCard.astro';
 
 interface Props {
@@ -8,10 +7,381 @@ interface Props {
 }
 
 const { projects } = Astro.props;
+const total = projects.length;
+const pad = (value: number) => String(value).padStart(2, '0');
 ---
 
-<ContentSection id="proyectos" title="Proyectos destacados">
-  <div class="space-y-10">
-    {projects.map((project) => <ProjectCard project={project} />)}
+<section
+  id="proyectos"
+  class="projects-stage"
+  aria-labelledby="proyectos-titulo"
+  data-projects
+  tabindex="-1"
+>
+  <div class="projects-bar">
+    <h2 id="proyectos-titulo" class="text-2xl font-medium">Proyectos destacados</h2>
+    <div class="projects-tools">
+      <p class="projects-counter">
+        <span aria-hidden="true">
+          <span data-projects-index>{total > 0 ? pad(1) : pad(0)}</span>
+          <span> / </span>
+          <span>{pad(total)}</span>
+        </span>
+        <span class="sr-only" data-projects-live></span>
+      </p>
+      <div class="projects-arrows">
+        <button type="button" class="projects-arrow" data-projects-prev disabled aria-label="Proyecto anterior">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+            <path d="M11.25 3.75 6 9l5.25 5.25" fill="none" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="projects-arrow"
+          data-projects-next
+          disabled={total <= 1}
+          aria-label="Proyecto siguiente"
+        >
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+            <path d="M6.75 3.75 12 9l-5.25 5.25" fill="none" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
   </div>
-</ContentSection>
+
+  <div class="projects-track" data-projects-track>
+    {projects.map((project, index) => <ProjectCard project={project} active={index === 0} />)}
+  </div>
+
+  <script is:inline>
+    (function () {
+      var script = document.currentScript;
+      var section = script && script.closest('[data-projects]');
+      if (!section || section.getAttribute('data-projects-ready') === 'true') return;
+      section.setAttribute('data-projects-ready', 'true');
+
+      var previousBind = window.__projectsCarousel;
+      if (previousBind) {
+        document.removeEventListener('keydown', previousBind.onEscape);
+        window.removeEventListener('hashchange', previousBind.onHash);
+        window.removeEventListener('load', previousBind.onLoad);
+      }
+
+      var slides = Array.prototype.slice.call(section.querySelectorAll('[data-project-id]'));
+      var prev = section.querySelector('[data-projects-prev]');
+      var next = section.querySelector('[data-projects-next]');
+      var indexEl = section.querySelector('[data-projects-index]');
+      var live = section.querySelector('[data-projects-live]');
+      var track = section.querySelector('[data-projects-track]');
+      var current = -1;
+      var announce = false;
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      if (!slides.length || !prev || !next || !indexEl) return;
+
+      function pad(value) {
+        return String(value).padStart(2, '0');
+      }
+
+      function indexFromHash() {
+        var hash = window.location.hash;
+        if (hash.indexOf('#proyecto-') !== 0) return -1;
+        for (var i = 0; i < slides.length; i += 1) {
+          if ('#' + slides[i].id === hash) return i;
+        }
+        return -1;
+      }
+
+      function closeArchitecture(card, restoreFocus) {
+        var panel = card.querySelector('[data-arch-panel]');
+        var rest = card.querySelector('[data-arch-rest]');
+        var openBtn = card.querySelector('[data-arch-open]');
+        if (!panel || panel.hidden) return;
+        panel.hidden = true;
+        if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+        if (rest) rest.inert = false;
+        if (restoreFocus && openBtn) openBtn.focus({ preventScroll: true });
+      }
+
+      function openArchitecture(card) {
+        var panel = card.querySelector('[data-arch-panel]');
+        var rest = card.querySelector('[data-arch-rest]');
+        var openBtn = card.querySelector('[data-arch-open]');
+        var closeBtn = card.querySelector('[data-arch-close]');
+        if (!panel) return;
+        var details = card.querySelectorAll('details');
+        var detailsWereOpen = false;
+        for (var i = 0; i < details.length; i += 1) {
+          if (details[i].open) detailsWereOpen = true;
+          details[i].open = false;
+        }
+        panel.hidden = false;
+        if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
+        if (rest) rest.inert = true;
+        if (detailsWereOpen || section.getBoundingClientRect().top < -1) {
+          section.scrollIntoView({ block: 'start', behavior: 'auto' });
+        }
+        if (closeBtn) closeBtn.focus({ preventScroll: true });
+      }
+
+      function show(index, options) {
+        options = options || {};
+        if (index < 0 || index >= slides.length) return;
+        var changed = index !== current;
+        if (!changed && !options.scroll && !options.keepStage) return;
+
+        var focused = document.activeElement;
+        var focusedInsideSlide = false;
+        if (focused instanceof HTMLElement) {
+          for (var i = 0; i < slides.length; i += 1) {
+            if (slides[i].contains(focused)) {
+              focusedInsideSlide = true;
+              break;
+            }
+          }
+        }
+
+        if (changed) {
+          var previousIndex = current;
+          for (var c = 0; c < slides.length; c += 1) closeArchitecture(slides[c], false);
+
+          var animate = options.animate === true && !reduceMotion.matches;
+          if (track) {
+            if (animate) {
+              track.setAttribute('data-direction', index > previousIndex ? 'next' : 'prev');
+              track.removeAttribute('data-motion');
+            } else {
+              track.setAttribute('data-motion', 'instant');
+            }
+          }
+
+          for (var s = 0; s < slides.length; s += 1) {
+            var active = s === index;
+            slides[s].classList.toggle('is-active', active);
+            slides[s].hidden = !active;
+            slides[s].inert = !active;
+          }
+
+          current = index;
+          indexEl.textContent = pad(index + 1);
+          if (live && announce) {
+            var name = slides[index].getAttribute('data-project-name') || '';
+            live.textContent = 'Proyecto ' + pad(index + 1) + ' de ' + pad(slides.length) + (name ? ', ' + name : '');
+          }
+          prev.disabled = index <= 0;
+          next.disabled = index >= slides.length - 1;
+
+          if (focused === next && next.disabled && !prev.disabled) prev.focus({ preventScroll: true });
+          else if (focused === prev && prev.disabled && !next.disabled) next.focus({ preventScroll: true });
+          else if (focusedInsideSlide) {
+            var forward = index > previousIndex;
+            var preferred = forward ? next : prev;
+            var other = forward ? prev : next;
+            if (!preferred.disabled) preferred.focus({ preventScroll: true });
+            else if (!other.disabled) other.focus({ preventScroll: true });
+          }
+        }
+
+        if (options.scroll) {
+          section.scrollIntoView({ block: 'start', behavior: 'auto' });
+        } else if (changed && options.keepStage && section.getBoundingClientRect().top < -1) {
+          section.scrollIntoView({ block: 'start', behavior: 'auto' });
+        }
+      }
+
+      function applyHash() {
+        var index = indexFromHash();
+        if (index < 0) return;
+        show(index, { animate: false, scroll: true });
+      }
+
+      var start = indexFromHash();
+      show(start >= 0 ? start : 0, { animate: false, scroll: false });
+
+      prev.addEventListener('click', function () {
+        show(current - 1, { animate: true, keepStage: true });
+      });
+      next.addEventListener('click', function () {
+        show(current + 1, { animate: true, keepStage: true });
+      });
+
+      section.addEventListener('click', function (event) {
+        var target = event.target;
+        if (!(target instanceof Element)) return;
+        var opener = target.closest('[data-arch-open]');
+        if (opener && section.contains(opener)) {
+          var openCard = opener.closest('[data-project-id]');
+          if (openCard) openArchitecture(openCard);
+          return;
+        }
+        var closer = target.closest('[data-arch-close]');
+        if (closer && section.contains(closer)) {
+          var closeCard = closer.closest('[data-project-id]');
+          if (closeCard) closeArchitecture(closeCard, true);
+        }
+      });
+
+      section.addEventListener('keydown', function (event) {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        var target = event.target;
+        if (!(target instanceof Element) || !section.contains(target)) return;
+        if (target.closest('a')) return;
+        event.preventDefault();
+        show(current + (event.key === 'ArrowRight' ? 1 : -1), { animate: true, keepStage: true });
+      });
+
+      function onEscape(event) {
+        if (event.key !== 'Escape') return;
+        for (var i = 0; i < slides.length; i += 1) {
+          var panel = slides[i].querySelector('[data-arch-panel]');
+          if (panel && !panel.hidden) {
+            event.preventDefault();
+            closeArchitecture(slides[i], true);
+            return;
+          }
+        }
+      }
+
+      function onLoad() {
+        if (window.location.hash.indexOf('#proyecto-') === 0 && indexFromHash() === current) {
+          section.scrollIntoView({ block: 'start', behavior: 'auto' });
+        }
+      }
+
+      document.addEventListener('keydown', onEscape);
+      window.addEventListener('hashchange', applyHash);
+      window.addEventListener('load', onLoad);
+      window.__projectsCarousel = { onEscape: onEscape, onHash: applyHash, onLoad: onLoad };
+
+      if (start >= 0) {
+        requestAnimationFrame(function () {
+          section.scrollIntoView({ block: 'start', behavior: 'auto' });
+        });
+      }
+
+      if (live) {
+        live.setAttribute('aria-atomic', 'true');
+        live.setAttribute('aria-live', 'polite');
+      }
+      announce = true;
+    })();
+  </script>
+</section>
+
+<style>
+  .projects-stage {
+    --projects-pad: clamp(0.75rem, 2svh, 1.15rem);
+    --projects-gap: clamp(0.7rem, 1.5svh, 1rem);
+    --projects-anchor-offset: calc(var(--projects-pad) + 2.75rem + var(--projects-gap));
+    display: flex;
+    flex-direction: column;
+    gap: var(--projects-gap);
+    min-width: 0;
+    min-height: 100svh;
+    padding-block: var(--projects-pad);
+  }
+
+  .projects-stage:focus {
+    outline: none;
+  }
+
+  .projects-stage:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 5px;
+  }
+
+  .projects-bar {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    border-bottom: 1px solid var(--color-line);
+    padding-bottom: 0.7rem;
+  }
+
+  .projects-tools {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-left: auto;
+  }
+
+  .projects-counter {
+    position: relative;
+    margin: 0;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .projects-arrows {
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  .projects-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--color-line);
+    background: transparent;
+    color: var(--color-ink);
+  }
+
+  .projects-arrow:hover:not(:disabled) {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .projects-arrow:disabled {
+    cursor: not-allowed;
+    opacity: 0.35;
+  }
+
+  .projects-track {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    min-width: 0;
+    overflow-x: clip;
+  }
+</style>
+
+<style is:global>
+  @media (prefers-reduced-motion: no-preference) {
+    .projects-track[data-direction='next']:not([data-motion='instant']) .project-card.is-active {
+      animation: projects-enter-next 280ms ease;
+    }
+
+    .projects-track[data-direction='prev']:not([data-motion='instant']) .project-card.is-active {
+      animation: projects-enter-prev 280ms ease;
+    }
+  }
+
+  @keyframes projects-enter-next {
+    from {
+      transform: translateX(0.75rem);
+    }
+
+    to {
+      transform: none;
+    }
+  }
+
+  @keyframes projects-enter-prev {
+    from {
+      transform: translateX(-0.75rem);
+    }
+
+    to {
+      transform: none;
+    }
+  }
+</style>

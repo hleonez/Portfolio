@@ -129,13 +129,15 @@ Dentro de `projects: Project[] = [ ... ]`, añade un objeto como este, separado 
 }
 ```
 
-El proyecto aparecerá automáticamente. Usa un `id` único, en minúsculas y con guiones. Se podrá enlazar directamente con `/#proyecto-mi-nuevo-proyecto`. El orden de los objetos determina el orden visible.
+El proyecto entra en el carrusel de Proyectos destacados y se muestra de uno en uno. Usa un `id` único, en minúsculas y con guiones. El enlace `/#proyecto-mi-nuevo-proyecto` abre ese proyecto en el carrusel. El orden de los objetos es el orden del carrusel: la primera ficha aparece al llegar a la sección, y las flechas no vuelven al principio al llegar a la última.
 
-Todos los proyectos usan `src/components/projects/ProjectCard.astro`. Este componente mantiene los mismos espacios para título, rol, necesidad, descripción, tecnologías, imagen, GitHub y arquitectura. Cambiarlo actualiza la presentación de todos los proyectos. `ProjectMedia.astro` es el componente compartido para la imagen y el diagrama.
+Todos los proyectos usan `src/components/projects/ProjectCard.astro`, dentro del escenario de `src/components/sections/ProjectsSection.astro`. La card en reposo junta la imagen y el título, deja visibles la necesidad y el resumen, y cierra con las tecnologías en etiquetas, GitHub y «Ver producto». Cambiar la card actualiza todos los proyectos. `ProjectMedia.astro` reserva el espacio de la imagen y del diagrama cuando aún no hay archivo.
 
-Los campos `image`, `githubUrl`, `productUrl` y `architectureDiagram` aceptan `null` mientras no tengas ese material. Se muestran espacios reservados para imagen y diagrama y un texto para GitHub; no se crean imágenes rotas ni enlaces provisionales. El enlace al producto solo aparece cuando completas `productUrl` con una URL pública real y que puedas compartir.
+La arquitectura se abre en un panel sobre el interior de la card, con el diagrama o su espacio reservado, y una barra con el título y «Cerrar». El panel se cierra con ese control, con Escape o al cambiar de proyecto.
 
-Puedes dejar `results: []` mientras el proyecto esté en curso. Las contribuciones y resultados existentes se conservan en el desplegable «Contribuciones y resultados». Si ambas listas están vacías, el desplegable no se muestra.
+Los campos `image`, `githubUrl`, `productUrl` y `architectureDiagram` aceptan `null` mientras no tengas ese material. Se mantienen los espacios reservados y el texto de GitHub pendiente; no se crean imágenes rotas ni enlaces provisionales. El enlace «Ver producto» solo aparece cuando completas `productUrl` con una URL pública real y que puedas compartir.
+
+Puedes dejar `results: []` mientras el proyecto esté en curso. Si hay contribuciones o resultados, siguen en el desplegable corto «Contribuciones y resultados». Si ambas listas están vacías, el desplegable no se muestra. Si al abrirlo el texto no cabe, la sección crece y no recorta el contenido.
 
 ### Añadir imágenes y enlaces a un proyecto
 
@@ -152,7 +154,7 @@ architectureDiagram: {
 },
 ```
 
-Usa los nombres y extensiones de tus archivos reales. Las imágenes y los diagramas se muestran completos, sin recorte, en espacios de proporción 16:9. Para diagramas complejos, describe también sus relaciones principales en `alt`.
+Usa los nombres y extensiones de tus archivos reales. La imagen se ve completa, sin recorte, en un marco 16:9 junto al título. El diagrama se abre en el panel de arquitectura y también se muestra completo, ocupando el interior de la card. Para diagramas complejos, describe sus relaciones principales en `alt`.
 
 Para GitHub, sustituye `githubUrl: null` por `githubUrl: 'URL real del repositorio'`. Para la página, demo o producto, sustituye `productUrl: null` por `productUrl: 'URL pública real'`. Si no está disponible para el público, déjalo en `null`. No se han inventado URLs ni diagramas para los proyectos actuales.
 
@@ -227,7 +229,7 @@ TypeScript avisa si falta un campo requerido o tiene un tipo incorrecto. Revisa 
 
 ## Alcance actual
 
-La página tiene cinco secciones: portada con Sobre mí integrado, proyectos, enfoque técnico, trayectoria y contacto. El contenido inicial está basado en la hoja de vida facilitada. Se mantiene el tema existente, con estructura y espaciado básicos. Los proyectos se muestran dentro de la página; sus casos de estudio con rutas propias se podrán incorporar más adelante.
+La página tiene cinco secciones: portada con Sobre mí integrado, proyectos, enfoque técnico, trayectoria y contacto. El contenido inicial está basado en la hoja de vida facilitada. Se mantiene el tema existente, con estructura y espaciado básicos. Los proyectos se recorren de uno en uno en un carrusel de una pantalla; sus casos de estudio con rutas propias se podrán incorporar más adelante.
 
 El diagrama representa áreas de interés, no una arquitectura desplegada ni certificaciones. Antes de publicar, revisa los textos, los periodos y los datos de contacto que quieras hacer públicos.
 

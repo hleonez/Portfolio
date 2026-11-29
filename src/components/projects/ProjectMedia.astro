@@ -6,14 +6,15 @@ interface Props {
   caption: string;
   captionId: string;
   placeholder: string;
+  variant?: 'mast' | 'panel';
 }
 
-const { image, caption, captionId, placeholder } = Astro.props;
+const { image, caption, captionId, placeholder, variant = 'mast' } = Astro.props;
 ---
 
-<figure aria-labelledby={captionId}>
-  <figcaption id={captionId} class="mb-3 font-medium">{caption}</figcaption>
-  <div class="flex aspect-video items-center justify-center border border-line">
+<figure class:list={['project-media', `project-media-${variant}`]} aria-labelledby={captionId}>
+  <figcaption id={captionId} class="project-media-caption">{caption}</figcaption>
+  <div class="project-media-frame">
     {image ? (
       <img
         src={image.src}
@@ -22,10 +23,73 @@ const { image, caption, captionId, placeholder } = Astro.props;
         height="540"
         loading="lazy"
         decoding="async"
-        class="h-full w-full object-contain"
+        class="project-media-img"
       />
     ) : (
-      <p class="p-6 text-center text-muted">{placeholder}</p>
+      <p class="project-media-placeholder">{placeholder}</p>
     )}
   </div>
 </figure>
+
+<style>
+  .project-media {
+    min-width: 0;
+  }
+
+  .project-media-caption {
+    margin-bottom: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.3;
+    color: var(--color-muted);
+  }
+
+  .project-media-frame {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-line);
+    background: var(--color-paper);
+  }
+
+  .project-media-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .project-media-placeholder {
+    max-width: 24rem;
+    padding: 0.75rem;
+    text-align: center;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--color-muted);
+  }
+
+  .project-media-mast {
+    width: min(100%, calc(clamp(5.5rem, 16svh, 9.5rem) * 16 / 9));
+  }
+
+  .project-media-mast .project-media-frame {
+    aspect-ratio: 16 / 9;
+  }
+
+  .project-media-panel {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .project-media-panel .project-media-caption {
+    flex: none;
+  }
+
+  .project-media-panel .project-media-frame {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+  }
+</style>
