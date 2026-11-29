@@ -78,6 +78,7 @@ export interface AboutContent {
 export interface ContactContent {
   introduction: string;
   email: string;
+  linkedin: string;
   links: ContentLink[];
 }
 
@@ -309,5 +310,6 @@ export const about: AboutContent = {
 export const contact: ContactContent = {
   introduction: 'Puedes contactarme por correo para conversar sobre oportunidades profesionales y mi trabajo.',
   email: 'handreslperez@gmail.com',
-  links: [], // Añade aquí tus URLs reales de GitHub, LinkedIn o tu CV público.
+  linkedin: 'https://www.linkedin.com/in/héctor-andrés-león-pérez-71a051239',
+  links: [],
 };
