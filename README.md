@@ -173,7 +173,7 @@ Para experiencia, premios o cursos, añade un objeto a `trajectory.experience`, 
 }
 ```
 
-El orden de estas listas también es manual; coloca los hitos nuevos donde quieras que aparezcan. Usa `period: ''` cuando no quieras mostrar una fecha.
+La trayectoria se recorre por categoría (Experiencia, Reconocimientos o Formación) y solo una ficha está abierta. El orden de estas listas es manual; coloca el hito donde quieras que aparezca. Una entrada nueva se suma a la lista de su categoría y aparece como un renglón. Usa `period: ''` cuando no quieras mostrar una fecha.
 
 ### Añadir GitHub, LinkedIn, repositorios o el CV
 
@@ -229,7 +229,7 @@ TypeScript avisa si falta un campo requerido o tiene un tipo incorrecto. Revisa 
 
 ## Alcance actual
 
-La página tiene cinco secciones: portada con Sobre mí integrado, proyectos, enfoque técnico, trayectoria y contacto. El contenido inicial está basado en la hoja de vida facilitada. Se mantiene el tema existente, con estructura y espaciado básicos. Los proyectos se recorren de uno en uno en un carrusel de una pantalla; sus casos de estudio con rutas propias se podrán incorporar más adelante.
+La página tiene cinco secciones: portada con Sobre mí integrado, proyectos, enfoque técnico, trayectoria y contacto. El contenido inicial está basado en la hoja de vida facilitada. Se mantiene el tema existente, con estructura y espaciado básicos. Los proyectos se recorren de uno en uno en un carrusel de una pantalla; sus casos de estudio con rutas propias se podrán incorporar más adelante. La trayectoria se recorre por categoría y mantiene una sola ficha abierta.
 
 El diagrama de Cómo diseño sistemas describe un proceso de trabajo, no una arquitectura desplegada ni certificaciones. Validar y evolucionar se presentan como prácticas en consolidación. Antes de publicar, revisa los textos, los periodos y los datos de contacto que quieras hacer públicos.
 
