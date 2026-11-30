@@ -271,7 +271,10 @@ const hasExtra =
     color: var(--color-accent);
     font-family: var(--font-mono);
     font-size: 0.875rem;
-    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+    transition:
+      background-color var(--duration-feedback) var(--ease-arrive),
+      color var(--duration-feedback) var(--ease-arrive),
+      border-color var(--duration-feedback) var(--ease-arrive);
   }
 
   .project-arch-button:hover {
@@ -329,7 +332,9 @@ const hasExtra =
   }
 
   .project-link {
-    transition: color 180ms ease, border-color 180ms ease;
+    transition:
+      color var(--duration-feedback) var(--ease-arrive),
+      border-color var(--duration-feedback) var(--ease-arrive);
   }
 
   .project-link:hover {
@@ -372,13 +377,28 @@ const hasExtra =
       opacity: 0;
       transform: translateY(0.45rem);
       transition:
-        opacity 300ms cubic-bezier(0.16, 1, 0.3, 1),
-        transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+        opacity var(--duration-exit) var(--ease-arrive),
+        transform var(--duration-exit) var(--ease-arrive);
     }
 
     .project-arch[data-open] {
       opacity: 1;
       transform: none;
+      transition-duration: var(--duration-state);
+    }
+
+    .project-details[open] .project-details-body {
+      animation: details-in var(--duration-exit) var(--ease-arrive);
+    }
+  }
+
+  @keyframes details-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
     }
   }
 

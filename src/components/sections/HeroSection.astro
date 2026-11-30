@@ -14,7 +14,7 @@ const { content, about } = Astro.props;
     <div class="intro-heading">
       <h1 id="inicio-titulo" class="intro-title">
         <span class="intro-name">{content.name}</span>
-        <span class="intro-line">{content.title}</span>
+        <span class="intro-line intro-role">{content.title}</span>
         <span class="intro-line intro-line-quiet">{content.subtitle}</span>
       </h1>
       <p class="intro-status">{content.eyebrow}</p>
@@ -29,6 +29,12 @@ const { content, about } = Astro.props;
     </div>
   </div>
   <div class="intro-photo">
+    <span class="intro-frame" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </span>
     {about.photo ? (
       <img
         src={about.photo.src}
@@ -98,6 +104,27 @@ const { content, about } = Astro.props;
     color: var(--color-muted);
   }
 
+  .intro-role {
+    position: relative;
+    align-self: flex-start;
+    width: fit-content;
+    max-width: 100%;
+    padding-bottom: 0.55rem;
+  }
+
+  .intro-role::after {
+    content: '';
+    position: absolute;
+    bottom: 0.08rem;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--color-accent);
+    transform: scaleX(1);
+    transform-origin: left center;
+    pointer-events: none;
+  }
+
   .intro-status {
     margin: 0.85rem 0 0;
     color: var(--color-muted);
@@ -127,7 +154,9 @@ const { content, about } = Astro.props;
     color: var(--color-ink);
     font-family: var(--font-mono);
     font-size: 0.875rem;
-    transition: color 180ms ease, border-color 180ms ease;
+    transition:
+      color var(--duration-feedback) var(--ease-arrive),
+      border-color var(--duration-feedback) var(--ease-arrive);
   }
 
   .intro-action:hover {
@@ -135,12 +164,57 @@ const { content, about } = Astro.props;
   }
 
   .intro-photo {
+    position: relative;
     display: flex;
     width: min(100%, 32rem);
     aspect-ratio: 4 / 5;
-    overflow: hidden;
     border: 1px solid var(--color-line);
     background: var(--color-panel);
+  }
+
+  .intro-frame {
+    display: none;
+    position: absolute;
+    inset: -1px;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .intro-frame span {
+    position: absolute;
+    background: var(--color-line);
+  }
+
+  .intro-frame span:nth-child(1) {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    transform-origin: left center;
+  }
+
+  .intro-frame span:nth-child(2) {
+    top: 0;
+    right: 0;
+    width: 1px;
+    height: 100%;
+    transform-origin: center top;
+  }
+
+  .intro-frame span:nth-child(3) {
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    transform-origin: right center;
+  }
+
+  .intro-frame span:nth-child(4) {
+    bottom: 0;
+    left: 0;
+    width: 1px;
+    height: 100%;
+    transform-origin: center bottom;
   }
 
   .intro-photo img {
@@ -191,6 +265,70 @@ const { content, about } = Astro.props;
       justify-self: end;
       width: min(100%, calc((100svh - var(--site-header-height) - 3rem) * 4 / 5));
       max-width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .intro-role::after {
+      animation: role-rule var(--duration-arrive) var(--ease-arrive) both;
+    }
+
+    .intro-photo {
+      border-color: transparent;
+    }
+
+    .intro-frame {
+      display: block;
+    }
+
+    .intro-frame span:nth-child(odd) {
+      animation: frame-x 280ms var(--ease-arrive) both;
+    }
+
+    .intro-frame span:nth-child(even) {
+      animation: frame-y 280ms var(--ease-arrive) both;
+    }
+
+    .intro-frame span:nth-child(2) {
+      animation-delay: 100ms;
+    }
+
+    .intro-frame span:nth-child(3) {
+      animation-delay: 200ms;
+    }
+
+    .intro-frame span:nth-child(4) {
+      animation-delay: 320ms;
+    }
+  }
+
+  @keyframes role-rule {
+    from {
+      transform: scaleX(0);
+    }
+
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes frame-x {
+    from {
+      transform: scaleX(0);
+    }
+
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes frame-y {
+    from {
+      transform: scaleY(0);
+    }
+
+    to {
+      transform: scaleY(1);
     }
   }
 </style>

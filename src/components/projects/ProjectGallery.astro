@@ -163,6 +163,9 @@ const pad = (value: number) => String(value).padStart(2, '0');
     background: var(--color-paper);
     color: var(--color-ink);
     transform: translateY(-50%);
+    transition:
+      color var(--duration-feedback) var(--ease-arrive),
+      border-color var(--duration-feedback) var(--ease-arrive);
   }
 
   .gallery-prev {
@@ -185,7 +188,7 @@ const pad = (value: number) => String(value).padStart(2, '0');
 
   @media (prefers-reduced-motion: no-preference) {
     .gallery[data-moved] .gallery-img:not([hidden]) {
-      animation: gallery-in 320ms cubic-bezier(0.16, 1, 0.3, 1);
+      animation: gallery-in 320ms var(--ease-arrive);
     }
   }
 

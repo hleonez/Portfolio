@@ -30,7 +30,7 @@ const channels = [
 
 <section id="contacto" class="contact-close notebook-grid" aria-labelledby="contacto-titulo">
   <div class="contact-copy">
-    <h2 id="contacto-titulo">Contacto</h2>
+    <h2 id="contacto-titulo" class="ink-rule">Contacto</h2>
     <p>{content.introduction}</p>
   </div>
 
@@ -132,7 +132,7 @@ const channels = [
     padding: 1.05rem clamp(1.25rem, 3vw, 2.25rem);
     color: inherit;
     text-decoration: none;
-    transition: background-color 180ms ease;
+    transition: background-color var(--duration-feedback) var(--ease-arrive);
   }
 
   .contact-channel:hover,
@@ -146,7 +146,7 @@ const channels = [
     width: 2.5rem;
     height: 2.5rem;
     color: var(--color-ink);
-    transition: color 180ms ease;
+    transition: color var(--duration-feedback) var(--ease-arrive);
   }
 
   .contact-mark svg {
@@ -167,7 +167,7 @@ const channels = [
     font-family: var(--font-mono);
     font-size: 0.8125rem;
     line-height: 1.2;
-    transition: color 180ms ease;
+    transition: color var(--duration-feedback) var(--ease-arrive);
   }
 
   .contact-channel:hover .contact-mark,

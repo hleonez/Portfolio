@@ -10,7 +10,7 @@ const { content } = Astro.props;
 
 <section id="enfoque" class="approach-stage" aria-labelledby="enfoque-titulo">
   <header class="approach-head">
-    <h2 id="enfoque-titulo">Cómo diseño sistemas</h2>
+    <h2 id="enfoque-titulo" class="ink-rule">Cómo diseño sistemas</h2>
     <p>{content.introduction}</p>
   </header>
 
@@ -70,7 +70,7 @@ const { content } = Astro.props;
   }
 
   .approach-head p {
-    margin: 0.3rem 0 0;
+    margin: 0.7rem 0 0;
     line-height: 1.45;
   }
 
@@ -298,6 +298,9 @@ const { content } = Astro.props;
     font-family: var(--font-mono);
     line-height: 1.15;
     text-align: center;
+    transition:
+      color var(--duration-feedback) var(--ease-arrive),
+      border-color var(--duration-feedback) var(--ease-arrive);
   }
 
   .approach-stage :global(.flow-node:hover) {
@@ -317,6 +320,7 @@ const { content } = Astro.props;
     color: var(--color-muted);
     font-size: 0.68rem;
     letter-spacing: 0.12em;
+    transition: color var(--duration-feedback) var(--ease-arrive);
   }
 
   .approach-stage :global(.flow-node[aria-pressed='true'] .flow-number) {
@@ -496,6 +500,36 @@ const { content } = Astro.props;
     .approach-stage :global(.flow-facets) {
       width: 100%;
       max-width: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .approach-stage :global(.flow-live[data-changed]) {
+      animation: flow-live-in var(--duration-exit) var(--ease-arrive);
+    }
+
+    .approach-tools[open] dl {
+      animation: details-in var(--duration-exit) var(--ease-arrive);
+    }
+  }
+
+  @keyframes flow-live-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes details-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
     }
   }
 </style>

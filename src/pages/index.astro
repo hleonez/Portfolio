@@ -15,7 +15,7 @@ import { site, hero, projects, approach, trajectory, about, contact } from '../d
   description={site.description}
 >
   <div class="mx-auto max-w-7xl px-page">
-    <header class="flex min-h-[var(--site-header-height)] items-center justify-between gap-5 border-b border-line py-4">
+    <header class="site-header flex min-h-[var(--site-header-height)] items-center justify-between gap-5 border-b border-line bg-paper py-4">
       <a href="/" class="font-mono text-base tracking-tight">Cuaderno de sistemas<span class="text-accent">.</span></a>
       <span class="hidden font-mono text-sm text-muted sm:block">Backend / Arquitectura / Cloud</span>
     </header>
@@ -40,6 +40,25 @@ import { site, hero, projects, approach, trajectory, about, contact } from '../d
 </BaseLayout>
 
 <style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+
+  .site-header::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 1px;
+    background: var(--color-accent);
+    transform: scaleX(1);
+    transform-origin: left center;
+    pointer-events: none;
+  }
+
   .page-flow {
     display: flex;
     flex-direction: column;
@@ -48,6 +67,25 @@ import { site, hero, projects, approach, trajectory, about, contact } from '../d
   }
 
   .page-flow :global(section[id]) {
-    scroll-margin-top: 1.25rem;
+    scroll-margin-top: calc(var(--site-header-height) + 0.75rem);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      .site-header::after {
+        animation: read-progress linear both;
+        animation-timeline: scroll(root block);
+      }
+    }
+  }
+
+  @keyframes read-progress {
+    from {
+      transform: scaleX(0);
+    }
+
+    to {
+      transform: scaleX(1);
+    }
   }
 </style>

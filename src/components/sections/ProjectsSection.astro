@@ -172,7 +172,7 @@ const pad = (value: number) => String(value).padStart(2, '0');
           panel._closeTimer = window.setTimeout(function () {
             panel._closeTimer = 0;
             finish();
-          }, 300);
+          }, 200);
           return;
         }
 
@@ -440,7 +440,9 @@ const pad = (value: number) => String(value).padStart(2, '0');
   }
 
   .projects-arrow {
-    transition: color 180ms ease, border-color 180ms ease;
+    transition:
+      color var(--duration-feedback) var(--ease-arrive),
+      border-color var(--duration-feedback) var(--ease-arrive);
   }
 
   .projects-arrow:hover:not(:disabled) {
@@ -470,23 +472,23 @@ const pad = (value: number) => String(value).padStart(2, '0');
     }
 
     .projects-stage[data-settle='run'] .project-card.is-active .project-media-frame {
-      animation: project-frame-settle 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation: project-frame-settle 520ms var(--ease-arrive) both;
     }
 
     .projects-track[data-direction='next']:not([data-motion='instant']) .project-card.is-active .project-media-frame {
-      animation: projects-enter-next 420ms cubic-bezier(0.16, 1, 0.3, 1);
+      animation: projects-enter-next 420ms var(--ease-arrive);
     }
 
     .projects-track[data-direction='prev']:not([data-motion='instant']) .project-card.is-active .project-media-frame {
-      animation: projects-enter-prev 420ms cubic-bezier(0.16, 1, 0.3, 1);
+      animation: projects-enter-prev 420ms var(--ease-arrive);
     }
 
     .projects-track[data-direction='next']:not([data-motion='instant']) .project-card.is-active .project-copy {
-      animation: projects-enter-next 420ms cubic-bezier(0.16, 1, 0.3, 1) 70ms both;
+      animation: projects-enter-next 420ms var(--ease-arrive) 70ms both;
     }
 
     .projects-track[data-direction='prev']:not([data-motion='instant']) .project-card.is-active .project-copy {
-      animation: projects-enter-prev 420ms cubic-bezier(0.16, 1, 0.3, 1) 70ms both;
+      animation: projects-enter-prev 420ms var(--ease-arrive) 70ms both;
     }
   }
 

@@ -12,14 +12,20 @@ export default function FocusDiagram({ stages, aiLabel, aiNote, practiceNote }: 
   const liveId = useId();
   const buttons = useRef<Array<HTMLButtonElement | null>>([]);
   const [selectedId, setSelectedId] = useState(stages[0]?.id ?? '');
+  const [changed, setChanged] = useState(false);
   const selected = stages.find((stage) => stage.id === selectedId) ?? stages[0];
 
   if (!selected) return null;
 
+  function select(id: string) {
+    setChanged(true);
+    setSelectedId(id);
+  }
+
   function choose(index: number) {
     const stage = stages[index];
     if (!stage) return;
-    setSelectedId(stage.id);
+    select(stage.id);
     buttons.current[index]?.focus();
   }
 
@@ -66,7 +72,7 @@ export default function FocusDiagram({ stages, aiLabel, aiNote, practiceNote }: 
                       className="flow-node"
                       aria-pressed={pressed}
                       aria-controls={liveId}
-                      onClick={() => setSelectedId(stage.id)}
+                      onClick={() => select(stage.id)}
                     >
                       <span className="flow-number">{stage.number}</span>
                       <span className="flow-name">{stage.name}</span>
@@ -90,7 +96,14 @@ export default function FocusDiagram({ stages, aiLabel, aiNote, practiceNote }: 
         </div>
       </div>
 
-      <p id={liveId} className="flow-live" aria-live="polite" aria-atomic="true">
+      <p
+        id={liveId}
+        key={selected.id}
+        className="flow-live"
+        data-changed={changed ? '' : undefined}
+        aria-live="polite"
+        aria-atomic="true"
+      >
         <span className="flow-live-name">{selected.name}</span>
         <span className="flow-live-text">{selected.description}</span>
       </p>
