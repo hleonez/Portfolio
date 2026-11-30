@@ -1,7 +1,9 @@
 ---
 import type { Project } from '../../data/portfolio';
 import BrotaArchitecture from './BrotaArchitecture.astro';
+import ProjectGallery from './ProjectGallery.astro';
 import ProjectMedia from './ProjectMedia.astro';
+import RestArchitecture from './RestArchitecture.astro';
 
 interface Props {
   project: Project;
@@ -12,6 +14,12 @@ const { project, active = false } = Astro.props;
 const projectId = `proyecto-${project.id}`;
 const leadResult = project.results[0] ?? '';
 const moreResults = project.results.slice(1);
+const sourceLinks =
+  project.sources.length > 0
+    ? project.sources
+    : project.githubUrl
+      ? [{ label: 'GitHub', href: project.githubUrl }]
+      : [];
 const hasExtra =
   project.summary.trim().length > 0 || project.contributions.length > 0 || moreResults.length > 0;
 ---
@@ -26,12 +34,11 @@ const hasExtra =
   inert={!active}
 >
   <div class="project-rest" data-arch-rest>
-    <ProjectMedia
-      image={project.image}
-      caption="Imagen del proyecto"
+    <ProjectGallery
+      images={project.images}
+      name={project.name}
       captionId={`${projectId}-imagen`}
       placeholder={`Espacio para una imagen de ${project.name}`}
-      variant="mast"
     />
 
     <div class="project-copy">
@@ -66,11 +73,27 @@ const hasExtra =
             Arquitectura
           </button>
         </li>
-        <li>
-          {project.githubUrl ? (
-            <a class="project-link" href={project.githubUrl} aria-label={`Ver ${project.name} en GitHub`}>GitHub</a>
-          ) : <span class="text-muted">GitHub: enlace por añadir</span>}
-        </li>
+        {sourceLinks.length > 0 ? (
+          sourceLinks.map((source) => (
+            <li>
+              <a
+                class="project-link"
+                href={source.href}
+                aria-label={
+                  source.label === 'GitHub'
+                    ? `Ver ${project.name} en GitHub`
+                    : `Ver ${source.label} de ${project.name} en GitHub`
+                }
+              >
+                {source.label}
+              </a>
+            </li>
+          ))
+        ) : (
+          <li>
+            <span class="text-muted">GitHub: enlace por añadir</span>
+          </li>
+        )}
         {project.productUrl && (
           <li>
             <a class="project-link" href={project.productUrl} aria-label={`Ver página o producto de ${project.name}`}>Ver producto</a>
@@ -134,6 +157,8 @@ const hasExtra =
     <div class="project-arch-canvas">
       {project.id === 'brota' && !project.architectureDiagram ? (
         <BrotaArchitecture />
+      ) : project.id === 'rest-app' && !project.architectureDiagram ? (
+        <RestArchitecture />
       ) : (
         <ProjectMedia
           image={project.architectureDiagram}

@@ -17,6 +17,7 @@ export interface HeroContent {
 export interface ProjectImage {
   src: string;
   alt: string;
+  label?: string;
 }
 
 export interface Project {
@@ -28,8 +29,9 @@ export interface Project {
   need: string;
   summary: string;
   technologies: string[];
-  image: ProjectImage | null;
+  images: ProjectImage[];
   githubUrl: string | null;
+  sources: ContentLink[];
   productUrl: string | null;
   architectureDiagram: ProjectImage | null;
   contributions: string[];
@@ -111,11 +113,14 @@ export const projects: Project[] = [
     summary:
       'Mi contribución principal fue el backend. El panel del proyecto usa React, TypeScript y Vite, y sigue publicado en Cloudflare Pages.',
     technologies: ['FastAPI', 'PostgreSQL', 'WhatsApp', 'Gemini'],
-    image: {
-      src: '/projects/brota/portada.jpg',
-      alt: 'Pantalla de acceso de Brota para coordinar recolecciones, huerta e impacto comunitario en EcoConecta.',
-    },
+    images: [
+      {
+        src: '/projects/brota/portada.jpg',
+        alt: 'Pantalla de acceso de Brota para coordinar recolecciones, huerta e impacto comunitario en EcoConecta.',
+      },
+    ],
     githubUrl: 'https://github.com/hleonez/Brota-EcoHackathon',
+    sources: [],
     productUrl: 'https://brota-panel.pages.dev',
     architectureDiagram: null,
     contributions: [
@@ -128,22 +133,42 @@ export const projects: Project[] = [
   {
     id: 'rest-app',
     name: 'REST APP',
-    context: 'Semillero de investigación · Universidad Libre, Barranquilla',
+    context: 'Semillero de investigación · Universidad Libre · Equipo de 6',
     role: 'Líder de desarrollo backend',
     period: 'Segundo semestre de 2026 – Actualidad',
     need:
-      'Apoyar el acompañamiento en salud mental de estudiantes universitarios mediante herramientas de seguimiento emocional y apoyo.',
+      'Plataforma de bienestar emocional para estudiantes: semáforo, registro emocional, chat de apoyo y contacto con psicólogos. Está contenedorizada con Docker Compose; no hay una instancia productiva verificada.',
     summary:
-      'Aplicación móvil en desarrollo para el acompañamiento en salud mental de estudiantes universitarios. La solución contempla un semáforo emocional y un chatbot de apoyo.',
-    technologies: ['APIs REST'],
-    image: null,
+      'Mi contribución principal fue el backend y la coordinación del equipo. La interfaz vive en el repositorio de la aplicación.',
+    technologies: ['Node.js', 'Express', 'PostgreSQL', 'Socket.IO'],
+    images: [
+      {
+        src: '/projects/rest-app/inicio.png',
+        label: 'Inicio',
+        alt: 'Inicio de REST APP con una actividad recomendada, el acceso al chat y las últimas sesiones.',
+      },
+      {
+        src: '/projects/rest-app/chat.png',
+        label: 'Chat de apoyo',
+        alt: 'Conversación de apoyo entre un estudiante y un profesional en REST APP.',
+      },
+      {
+        src: '/projects/rest-app/actividades.png',
+        label: 'Actividades y diario',
+        alt: 'Actividades de bienestar y el diario emocional de REST APP.',
+      },
+    ],
     githubUrl: null,
+    sources: [
+      { label: 'Backend', href: 'https://github.com/hleonez/Backend_APP_REST-2026_2' },
+      { label: 'App', href: 'https://github.com/Jenny1416/RESTAPP' },
+    ],
     productUrl: null,
     architectureDiagram: null,
     contributions: [
-      'Coordino un equipo de seis integrantes, organizando tareas y revisando código.',
-      'Evalúo propuestas técnicas y de arquitectura a partir de los requisitos del proyecto.',
-      'Desarrollo funcionalidades y APIs REST y coordino su integración con frontend.',
+      'Coordiné un equipo de seis personas, organicé las tareas y facilité la integración entre backend y frontend.',
+      'Desarrollé las APIs de registro emocional, encuestas adaptativas y onboarding, y la puntuación del semáforo.',
+      'Integré el análisis de sentimiento con un microservicio Python y corregí la inicialización de datos y servicios.',
     ],
     results: [],
   },
@@ -220,7 +245,7 @@ export const trajectory: TrajectoryContent = {
       organization: 'Semillero de investigación · Universidad Libre',
       period: 'Segundo semestre de 2026 – Actualidad',
       description:
-        'Coordinación de un equipo de seis integrantes, revisión de código y participación en decisiones técnicas.',
+        'Coordinación de un equipo de seis integrantes, integración con la aplicación y decisiones técnicas del backend.',
     },
     {
       title: 'Vicepresidente de IEEE Computer Society',
