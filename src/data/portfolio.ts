@@ -103,24 +103,27 @@ export const projects: Project[] = [
   {
     id: 'brota',
     name: 'Brota',
-    context: 'Hackathon Villas de San Pablo · Equipo de cuatro personas',
+    context: 'EcoConecta · Hackathon Villas de San Pablo · Equipo de 4',
     role: 'Desarrollador backend principal',
     period: 'Noviembre de 2026',
     need:
-      'Centralizar la información de los procesos de recolección, reciclaje y huertas de la Fundación Santo Domingo para apoyar su gestión.',
+      'Plataforma del piloto EcoConecta en Villas de San Pablo. Conecta hogares y comercios con colectivos de reciclaje y huertas, y sigue cada solicitud hasta el cierre. La API y Brisa quedaron suspendidas en Render al acabarse el plan gratuito.',
     summary:
-      'Prototipo para centralizar procesos de recolección, reciclaje y huertas gestionados por la Fundación Santo Domingo, a partir de necesidades identificadas en campo.',
-    technologies: ['FastAPI', 'API de Gemini', 'WhatsApp'],
-    image: null,
-    githubUrl: null,
-    productUrl: null,
+      'Mi contribución principal fue el backend. El panel del proyecto usa React, TypeScript y Vite, y sigue publicado en Cloudflare Pages.',
+    technologies: ['FastAPI', 'PostgreSQL', 'WhatsApp', 'Gemini'],
+    image: {
+      src: '/projects/brota/portada.jpg',
+      alt: 'Pantalla de acceso de Brota para coordinar recolecciones, huerta e impacto comunitario en EcoConecta.',
+    },
+    githubUrl: 'https://github.com/hleonez/Brota-EcoHackathon',
+    productUrl: 'https://brota-panel.pages.dev',
     architectureDiagram: null,
     contributions: [
-      'Desarrollé el backend del prototipo con FastAPI.',
-      'Integré un chatbot de WhatsApp con la API de Gemini.',
-      'Desarrollé servicios para un panel de gestión y registro de información.',
+      'Diseñé la API REST de solicitudes, perfiles, permisos, asignaciones, programación, cierres, puntos, reportes y la configuración del piloto.',
+      'Modelé PostgreSQL con migraciones en Alembic, reglas de negocio y acceso según el perfil operativo.',
+      'Integré Brisa (WhatsApp) y Gemini para interpretar mensajes y materiales, y cubrí con pruebas los recorridos, permisos, migraciones e integraciones.',
     ],
-    results: ['Primer lugar en la Hackathon Villas de San Pablo.'],
+    results: ['1.er lugar en la Hackathon Villas de San Pablo.'],
   },
   {
     id: 'rest-app',
@@ -232,7 +235,7 @@ export const trajectory: TrajectoryContent = {
       title: 'Primer lugar · Hackathon Villas de San Pablo',
       organization: 'Proyecto Brota',
       period: 'Noviembre de 2026',
-      description: 'Prototipo para apoyar la gestión de recolección, reciclaje y huertas.',
+      description: 'Plataforma EcoConecta para la gestión de recolección, reciclaje y huertas.',
     },
     {
       title: 'Primer lugar · DataBridge Hack 2026',

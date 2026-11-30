@@ -1,0 +1,270 @@
+---
+const captionId = 'brota-arquitectura-resumen';
+---
+
+<figure class="arch" aria-labelledby={captionId}>
+  <figcaption id={captionId} class="sr-only">
+    Hogares y comercios escriben por WhatsApp. La Cloud API de Meta entrega esos mensajes a Brisa con un webhook
+    HTTPS firmado con el App Secret, y Brisa responde por Graph API. Brisa llama a la API de Brota con un token de
+    servicio y la cabecera X-Canal-Celular, consulta los avisos pendientes cada 3 segundos y confirma la entrega.
+    Coordinación, recolectores, la Fundación y administración usan el panel en Cloudflare Pages, que llama a la API
+    por HTTPS con JWT. La API guarda los datos en PostgreSQL 18 en Neon y envía el texto o el medio del mensaje a
+    Gemini. Brisa y la API se desplegaron en Render con Docker.
+  </figcaption>
+
+  <div class="arch-board notebook-grid" aria-hidden="true">
+    <div class="arch-map">
+      <div class="arch-node arch-home">
+        <p class="arch-name">Hogar o comercio</p>
+        <p class="arch-meta">WhatsApp</p>
+      </div>
+      <p class="arch-edge arch-e1">Mensajes y respuestas</p>
+      <div class="arch-node arch-wa">
+        <p class="arch-name">WhatsApp Business Cloud API</p>
+        <p class="arch-meta">Meta</p>
+      </div>
+      <p class="arch-edge arch-e2">
+        Webhook HTTPS firmado con App Secret
+        <span>Graph API · respuestas y avisos</span>
+      </p>
+      <div class="arch-node arch-brisa">
+        <p class="arch-kicker">Suspendido</p>
+        <p class="arch-name">Brisa</p>
+        <p class="arch-meta">Webhook y conversación · FastAPI</p>
+        <p class="arch-meta">Render · Docker</p>
+      </div>
+
+      <p class="arch-bridge">
+        <span>REST · token de servicio y X-Canal-Celular</span>
+        <span>Avisos pendientes · consulta cada 3 s</span>
+      </p>
+
+      <div class="arch-node arch-coord">
+        <p class="arch-name">Coordinación, recolectores, Fundación y administración</p>
+      </div>
+      <p class="arch-edge arch-ea">HTTPS · REST · JWT</p>
+      <div class="arch-node arch-panel">
+        <p class="arch-name">Panel de coordinación</p>
+        <p class="arch-meta">React · TypeScript · Vite</p>
+        <p class="arch-meta">Cloudflare Pages</p>
+      </div>
+      <p class="arch-edge arch-eb">HTTPS · REST · JWT</p>
+      <div class="arch-node arch-node-mine arch-api">
+        <p class="arch-kicker">Mi aporte · suspendido</p>
+        <p class="arch-name">API Brota</p>
+        <p class="arch-meta">Reglas y REST · FastAPI · Pydantic</p>
+        <p class="arch-meta">Render · Docker</p>
+      </div>
+
+      <div class="arch-stores">
+        <div class="arch-store">
+          <p class="arch-edge">SQL · TLS</p>
+          <div class="arch-node">
+            <p class="arch-name">PostgreSQL 18</p>
+            <p class="arch-meta">Neon · fuente de verdad</p>
+          </div>
+        </div>
+        <div class="arch-store">
+          <p class="arch-edge">Texto o medio</p>
+          <div class="arch-node">
+            <p class="arch-name">Gemini</p>
+            <p class="arch-meta">Interpretación asistida</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="arch-status">
+    La API y Brisa quedaron suspendidas en Render al acabarse el plan gratuito. El diagrama es el despliegue
+    documentado.
+  </p>
+</figure>
+
+<style>
+  .arch {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .arch-board {
+    min-width: 0;
+    border: 1px solid var(--color-line);
+    background-color: var(--color-paper);
+    padding: 0.75rem;
+  }
+
+  .arch-map {
+    display: grid;
+    align-items: start;
+    gap: 0.4rem 0.75rem;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'home'
+      'e1'
+      'wa'
+      'e2'
+      'brisa'
+      'bridge'
+      'coord'
+      'ea'
+      'panel'
+      'eb'
+      'api'
+      'stores';
+  }
+
+  .arch-home { grid-area: home; }
+  .arch-e1 { grid-area: e1; }
+  .arch-wa { grid-area: wa; }
+  .arch-e2 { grid-area: e2; }
+  .arch-brisa { grid-area: brisa; }
+  .arch-bridge { grid-area: bridge; }
+  .arch-coord { grid-area: coord; }
+  .arch-ea { grid-area: ea; }
+  .arch-panel { grid-area: panel; }
+  .arch-eb { grid-area: eb; }
+  .arch-api { grid-area: api; }
+  .arch-stores { grid-area: stores; }
+
+  .arch-node {
+    min-width: 0;
+    border: 1px solid var(--color-line);
+    background: var(--color-panel);
+    padding: 0.55rem 0.7rem 0.6rem;
+  }
+
+  .arch-node-mine {
+    box-shadow: inset 2px 0 0 var(--color-accent);
+  }
+
+  .arch-kicker,
+  .arch-name,
+  .arch-meta,
+  .arch-edge,
+  .arch-bridge,
+  .arch-status {
+    margin: 0;
+  }
+
+  .arch-kicker {
+    margin-bottom: 0.22rem;
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.3;
+  }
+
+  .arch-name {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  .arch-meta {
+    margin-top: 0.16rem;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.35;
+  }
+
+  .arch-edge {
+    align-self: center;
+    display: grid;
+    justify-items: center;
+    gap: 0.15rem;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.35;
+    text-align: center;
+  }
+
+  .arch-edge::before {
+    content: '';
+    width: 1px;
+    height: 0.65rem;
+    background: var(--color-line);
+  }
+
+  .arch-edge span,
+  .arch-bridge span {
+    display: block;
+  }
+
+  .arch-bridge {
+    display: grid;
+    justify-items: center;
+    gap: 0.12rem;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.35;
+    text-align: center;
+  }
+
+  .arch-bridge::before {
+    content: '';
+    width: 1px;
+    height: 0.65rem;
+    background: var(--color-line);
+  }
+
+  .arch-stores {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .arch-store {
+    display: grid;
+    align-content: start;
+    min-width: 0;
+  }
+
+  .arch-status {
+    color: var(--color-muted);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+
+  @media (min-width: 52rem) {
+    .arch-map {
+      grid-template-columns: minmax(0, 1fr) minmax(9.5rem, 0.78fr) minmax(0, 1fr);
+      grid-template-areas:
+        'home . coord'
+        'e1 . ea'
+        'wa . panel'
+        'e2 . eb'
+        'brisa bridge api'
+        '. . stores';
+    }
+
+    .arch-map {
+      grid-template-columns: minmax(0, 1fr) minmax(12.5rem, 0.85fr) minmax(0, 1fr);
+    }
+
+    .arch-bridge {
+      align-self: center;
+      padding-top: 0.15rem;
+    }
+
+    .arch-bridge::before {
+      width: 100%;
+      height: 1px;
+      margin-bottom: 0.35rem;
+      background: var(--color-muted);
+    }
+  }
+
+  @media (max-width: 28rem) {
+    .arch-stores {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
