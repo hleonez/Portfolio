@@ -94,7 +94,7 @@ export const hero: HeroContent = {
   name: 'Héctor Andrés León Pérez',
   eyebrow: 'Estudiante de Ingeniería de Sistemas',
   title: 'Pienso en sistemas.',
-  subtitle: 'Construyo backend.',
+  subtitle: 'Construyo productos.',
   links: [
     { label: 'Ver proyectos', href: '#proyectos' },
     { label: 'Contactar', href: '#contacto' },
